@@ -1,0 +1,94 @@
+{
+  "clinicName": "Shri Shri Pulmocare & Allergy Clinic",
+  "_urlNote": "The live address of the website, with no trailing slash, e.g. https://www.example.in. Used for the sitemap, canonical links, share images and structured data. A SITE_URL environment variable overrides it (handy for staging).",
+  "url": "[SITE_URL]",
+  "description": [
+    "[DRAFT] Chest and allergy clinic of {doctor}, MD (Pulmonary Medicine), in Hanamkonda, Warangal.",
+    "[DRAFT] Care for asthma, COPD, tuberculosis, allergy, snoring and sleep apnoea."
+  ],
+  "doctor": {
+    "_displayNameNote": "Change the name here and it updates everywhere: copy elsewhere uses {doctor}. Short references such as \"Dr. Suresh\" are written out where they appear.",
+    "displayName": "Dr. R. Suresh",
+    "qualifications": "MBBS, MD (Pulmonary Medicine)",
+    "yearsInPractice": "[YEARS]",
+    "_photoNote": "A path inside /public, e.g. /dr-suresh.jpg. JPEG or PNG. It is used on the page and in the share image.",
+    "photo": "/dr-suresh.jpg"
+  },
+  "contact": {
+    "_contactNote": "One number for calls and WhatsApp. phoneDisplay is what people read, phoneTel feeds tel: links, whatsappNumber feeds wa.me links (digits only, with the 91 country code).",
+    "phoneDisplay": "+91 99630 60098",
+    "phoneTel": "+919963060098",
+    "whatsappNumber": "919963060098"
+  },
+  "social": {
+    "_socialNote": "Only the platforms the clinic uses. Leave a value empty to hide its link.",
+    "youtube": "https://www.youtube.com/@sureshraparthy1",
+    "instagram": "https://www.instagram.com/dr.suresh.raparthy"
+  },
+  "_hoursNote": "summary is the one line shown in the footer. week drives the Visit table and the structured data: list each open session in 24-hour time, e.g. [{ \"opens\": \"10:00\", \"closes\": \"13:00\" }, { \"opens\": \"17:00\", \"closes\": \"20:00\" }]. A day with no sessions shows as Closed. Set confirmed to true once the clinic has checked both.",
+  "hours": {
+    "summary": "[HOURS]",
+    "confirmed": false,
+    "week": [
+      {
+        "day": "Monday",
+        "sessions": []
+      },
+      {
+        "day": "Tuesday",
+        "sessions": []
+      },
+      {
+        "day": "Wednesday",
+        "sessions": []
+      },
+      {
+        "day": "Thursday",
+        "sessions": []
+      },
+      {
+        "day": "Friday",
+        "sessions": []
+      },
+      {
+        "day": "Saturday",
+        "sessions": []
+      },
+      {
+        "day": "Sunday",
+        "sessions": []
+      }
+    ]
+  },
+  "_addressNote": "lines are how the address is shown on the page. The fields below say the same thing in the form search engines need. Keep the two in step.",
+  "address": {
+    "verified": false,
+    "lines": [
+      "6-2-7/1/5&6, Ground Floor, Friends Plaza",
+      "beside Hotel, Kakaji Nagar Colony",
+      "Hanamkonda, Warangal 506011",
+      "Telangana"
+    ],
+    "streetAddress": "6-2-7/1/5&6, Ground Floor, Friends Plaza, beside Hotel, Kakaji Nagar Colony",
+    "locality": "Hanamkonda",
+    "region": "Telangana",
+    "postalCode": "506011",
+    "country": "IN",
+    "_geoNote": "The clinic entrance in decimal degrees, taken from Google Maps (right-click the pin). Never estimated.",
+    "latitude": "[LATITUDE]",
+    "longitude": "[LONGITUDE]",
+    "landmark": "[NEAREST_LANDMARK]",
+    "parking": "",
+    "mapsPlaceUrl": ""
+  },
+  "specialities": [
+    "Bronchial asthma",
+    "COPD",
+    "Interstitial and occupational lung disease",
+    "Pulmonary infections",
+    "Tuberculosis",
+    "Allergy",
+    "Sleep disorders",
+    "Snoring and sleep apnoea"
+  ]
+}

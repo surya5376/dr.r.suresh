@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens.
+ * Each one is a plain CSS variable on :root (var(--color-teal)) and a Tailwind utility (bg-teal, text-ink).
+ * Hex values are mirrored in src/lib/tokens.ts for the contrast checks. Change both together.
+ */
+@theme {
+  /* Only our palette. Tailwind's default colours are switched off so nothing off-brand slips in. */
+  --color-*: initial;
+  --color-ink: #1e2b2f;
+  --color-paper: #f6f3ec;
+  --color-teal: #0e4a55;
+  --color-teal-soft: #dce8e4;
+  --color-sage: #9dbdae;
+  --color-clay: #b8704f;
+  /* Derived, for interactive states and contrast. Not new brand colours. */
+  --color-teal-deep: #0a3840;
+  --color-clay-deep: #9a5638;
+  --color-clay-deeper: #82472e;
+  /* Warm card border: paper darkened. Decorative, never text. */
+  --color-sand: #e2dacb;
+  --color-white: #ffffff;
+
+  /* 8px base grid: p-1 = 8px, p-3 = 24px, p-8 = 64px, p-12 = 96px. Half steps (p-0.5 = 4px) for hairline fixes only. */
+  --spacing: 0.5rem;
+
+  /* 1200px of content plus 24px side padding on each side. */
+  --container-page: 78rem;
+  /* At most 66 characters of Inter per line, at any body size. Checked in the browser, not estimated. */
+  --container-measure: 30em;
+
+  /* Fluid between 375px and 1440px screens. */
+  --text-display: clamp(2.75rem, 2.134rem + 2.629vw, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+  /* Home page headline only: 40px on phones to 64px on desktop. */
+  --text-hero: clamp(2.5rem, 1.972rem + 2.254vw, 4rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.02em;
+  --text-h1: clamp(2.375rem, 1.979rem + 1.69vw, 3.5rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.018em;
+  --text-h2: clamp(2rem, 1.736rem + 1.127vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.012em;
+  --text-h3: clamp(1.5rem, 1.412rem + 0.376vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.008em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  /* Introductory lines under a headline: 18px on phones, 19px from tablets up. */
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Vertical padding of every page section: 48px on phones, 72px from tablets up. */
+:root {
+  --section-y: 3rem;
+}
+
+/* Body text steps from 17px on phones to 18px from tablets up; lead text from 18px to 19px. */
+@media (width >= 48rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --text-body: 1.125rem;
+    --text-lead: 1.1875rem;
+    --section-y: 4.5rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    /* Anchored sections land below the 80px sticky header. */
+    scroll-padding-top: calc(var(--spacing) * 10);
+  }
+
+  /* The page behind the open menu sheet does not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Phones: the bottom action bar is 56px tall. Fields scrolled into view on focus land above it. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: calc(var(--spacing) * 7 + env(safe-area-inset-bottom));
+    }
+  }
+
+  body {
+    /* With viewport-fit=cover, keep content clear of the notch on iPhones held sideways. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-teal-soft);
+  }
+}
+
+/*
+ * Without scripts the accordion cannot open, so every answer is shown instead.
+ * Tailwind's base layer hides [hidden] with !important, and an important rule inside a layer beats
+ * one outside it, so this lives in the same layer and wins on its more specific selector.
+ */
+@layer base {
+  @media (scripting: none) {
+    [data-accordion-panel][hidden] {
+      display: block !important;
+    }
+  }
+}
+
+/*
+ * The one animation: sections fade up once on entry (see src/components/Section.tsx).
+ * Content is only hidden when scripts run and the visitor has not asked for reduced motion,
+ * so it is never stuck invisible.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }

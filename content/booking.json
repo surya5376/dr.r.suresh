@@ -1,0 +1,53 @@
+{
+  "_comment": "Set 'endpoint' to the form service URL (for example a Formspree or Web3Forms address, or the clinic's own). Submissions are sent as JSON. While it is [FORM_ENDPOINT], the form validates but sends nothing: developers see a note, patients are asked to call or WhatsApp instead. Nothing typed into the form is stored in the browser.",
+  "heading": "Book a consultation",
+  "intro": "[DRAFT] Share a few details and the clinic will confirm a time by phone or WhatsApp.",
+  "whatsapp": {
+    "label": "Book on WhatsApp",
+    "message": "Hello, I'd like to book a consultation with Dr. Suresh."
+  },
+  "call": {
+    "label": "Call {phone}"
+  },
+  "endpoint": "[FORM_ENDPOINT]",
+  "form": {
+    "title": "Request an appointment",
+    "optional": "optional",
+    "fields": {
+      "name": { "label": "Full name" },
+      "phone": { "label": "Phone number", "hint": "A 10-digit mobile number. You can start with +91." },
+      "age": { "label": "Age in years" },
+      "reason": { "label": "Reason for visit", "placeholder": "Choose a reason", "other": "Other / not sure" },
+      "day": { "label": "Preferred day" },
+      "message": { "label": "Message", "hint": "Anything the clinic should know before your visit.", "counter": "{count} of {max} characters" },
+      "consent": { "label": "I agree to be contacted about my appointment.", "privacyLink": "How your details are used" }
+    },
+    "honeypot": "Leave this field empty",
+    "errors": {
+      "summaryTitle": "Please check the following",
+      "nameRequired": "Please enter your name.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Please enter a 10-digit mobile number.",
+      "ageInvalid": "Please enter age in years, as a number.",
+      "dayPast": "Please choose today or a later date.",
+      "messageTooLong": "Please keep the message to 500 characters.",
+      "consentRequired": "Please tick the box so the clinic can contact you.",
+      "sendFailed": "Sorry, your request did not go through. Please try again, or call the clinic.",
+      "notAvailable": "Online booking is not set up yet. Please call or WhatsApp the clinic instead."
+    },
+    "submit": "Send booking request",
+    "sending": "Sending…"
+  },
+  "success": {
+    "title": "Thank you.",
+    "body": "[DRAFT] The clinic will contact you shortly. If your problem is urgent, please call now.",
+    "call": "Call the clinic"
+  },
+  "privacy": {
+    "text": "[DRAFT] Your details are used only to arrange your appointment. {link}.",
+    "link": "Read the privacy notice",
+    "href": "/privacy"
+  },
+  "devNoteMissingEndpoint": "Developer note: no form endpoint is set (content/booking.json → endpoint). The form validates, but nothing is sent. Patients would be asked to call or WhatsApp instead.",
+  "pendingNote": "Awaiting confirmation from the clinic"
+}

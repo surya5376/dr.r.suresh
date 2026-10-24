@@ -1,0 +1,30 @@
+{
+  "_comment": "The facts themselves (address, landmark, parking, hours, phone) live in content/site.json so every section uses the same values. This file holds the Visit section's own words. Placeholders never show on the live site; review mode outlines anything awaiting confirmation.",
+  "heading": "Visit the clinic",
+  "addressLabel": "Address",
+  "landmarkLabel": "Landmark",
+  "parkingLabel": "Parking",
+  "hours": {
+    "title": "Opening hours",
+    "dayHeader": "Day",
+    "timesHeader": "Hours",
+    "closed": "Closed",
+    "notSupplied": "To be confirmed",
+    "fallback": "Call us to confirm today’s hours."
+  },
+  "contact": {
+    "call": "Call {phone}",
+    "whatsapp": "WhatsApp us",
+    "whatsappMessage": "Hello, I would like to ask about visiting the clinic."
+  },
+  "directions": {
+    "label": "Get directions",
+    "newTab": "(opens Google Maps in a new tab)"
+  },
+  "map": {
+    "title": "Map showing where the clinic is",
+    "note": "The map comes from Google. Loading it lets Google know you visited this page.",
+    "load": "Load map"
+  },
+  "pendingNote": "Awaiting confirmation from the clinic"
+}

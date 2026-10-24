@@ -1,0 +1,32 @@
+{
+  "_comment": "Keys starting with _ are notes for us and never appear on the site. To swap the headline, copy one of the alternatives into \"headline\" and keep the [DRAFT] marker until the doctor approves it. The \\u00a0 in the headline is a non-breaking space: it stops a line ending on \"a\" on small phones.",
+  "_headlineAlternatives": [
+    "Breathing problems deserve a clear diagnosis.",
+    "When breathing is hard, start with a clear answer.",
+    "Lung and allergy care in Hanamkonda, explained clearly.",
+    "A chest specialist for Warangal, close to home.",
+    "Cough, wheeze or snoring? Let us find out why."
+  ],
+  "_eyebrowAlternatives": [
+    "Pulmonology · Allergy · Sleep",
+    "Chest & allergy specialist · Hanamkonda, Warangal"
+  ],
+
+  "eyebrow": "Pulmonology · Allergy · Sleep",
+  "headline": "[DRAFT] Breathing problems deserve a clear diagnosis.",
+  "subline": "[DRAFT] {doctor} treats asthma, COPD, allergy, chronic cough and sleep-related breathing problems at a calm, unhurried clinic in Hanamkonda.",
+  "actions": {
+    "book": "Book a consultation",
+    "call": "Call the clinic",
+    "whatsappMessage": "Hello, I would like to book a consultation with {doctor}.\nName:\nPreferred day:"
+  },
+  "reassurance": "[DRAFT] Consultations in person. Follow-ups can be arranged on WhatsApp.",
+  "portrait": {
+    "alt": "{doctor}, pulmonologist",
+    "_captionNote": "Shown under the photo: the name, then the designation followed by the qualifications from site.json.",
+    "name": "{doctor}",
+    "designation": "Pulmonologist",
+    "focus": "50% 28%",
+    "placeholder": "Doctor's photograph to come"
+  }
+}

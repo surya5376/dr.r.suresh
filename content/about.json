@@ -1,0 +1,38 @@
+{
+  "_comment": "Bio sentences are stored one per line so the doctor can approve them one at a time. [CONFIRM] marks a fact we do not have yet: it is hidden on the live site and outlined in yellow in review mode.",
+  "label": "About Dr. Suresh",
+  "heading": "[DRAFT] A doctor who explains before he prescribes.",
+  "bio": [
+    [
+      "[DRAFT] Dr. Suresh practises pulmonology with a focus on asthma, COPD, allergy and sleep-related breathing.",
+      "[DRAFT] Each visit starts with listening: how long symptoms have lasted, what makes them better or worse, and what the patient is worried about."
+    ],
+    [
+      "[DRAFT] He believes a good plan is one a patient understands and can follow at home.",
+      "[DRAFT] Tests are recommended when they change the treatment, not as a routine."
+    ]
+  ],
+  "pullLine": "[DRAFT] A diagnosis should make the next step clearer, not longer.",
+  "qualifications": {
+    "title": "Qualifications",
+    "labels": {
+      "degree": "Degree",
+      "institution": "Institution",
+      "year": "Year"
+    },
+    "pendingNote": "To be confirmed",
+    "items": [
+      {
+        "degree": "MD (Pulmonary Medicine)",
+        "institution": "[CONFIRM]",
+        "year": "[CONFIRM]"
+      },
+      {
+        "degree": "MBBS",
+        "institution": "[CONFIRM]",
+        "year": "[CONFIRM]"
+      }
+    ],
+    "mergedLabel": "Degrees"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_comment": "Clinic facts (name, address, phone, hours, social links) come from content/site.json; the condition list comes from conditions.json. A social link shows only when its URL is set. The registration number shows only when supplied.",
+  "label": "Site footer",
+  "columns": {
+    "links": "Quick links",
+    "conditions": "Conditions we treat",
+    "contact": "Contact the clinic"
+  },
+  "links": [
+    {
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "label": "Conditions",
+      "href": "/#conditions"
+    },
+    {
+      "label": "Your first visit",
+      "href": "/#visit-process"
+    },
+    {
+      "label": "Visit the clinic",
+      "href": "/#visit"
+    },
+    {
+      "label": "Questions",
+      "href": "/#questions"
+    }
+  ],
+  "newTab": "(opens in a new tab)",
+  "registration": {
+    "label": "Medical registration no.",
+    "value": "[REG_NO]"
+  },
+  "copyright": "© {year} Shri Shri Pulmocare & Allergy Clinic",
+  "legal": [
+    {
+      "label": "Privacy notice",
+      "href": "/privacy"
+    },
+    {
+      "label": "Terms of use",
+      "href": "/terms"
+    }
+  ],
+  "disclaimer": "This website gives general information and does not replace a consultation with a doctor. For a breathing emergency, call 108 or go to the nearest hospital.",
+  "actionBar": {
+    "label": "Contact the clinic",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "directions": "Directions",
+    "whatsappMessage": "Hello, I would like to contact the clinic."
+  },
+  "pendingNote": "Awaiting confirmation from the clinic",
+  "social": {
+    "youtube": "YouTube channel",
+    "instagram": "Instagram profile"
+  },
+  "tagline": "Pulmonology · Allergy · Sleep",
+  "bookLink": {
+    "label": "Book a consultation",
+    "href": "/#book"
+  },
+  "contact": {
+    "call": "Call",
+    "whatsapp": "WhatsApp us",
+    "directions": "Hours and directions",
+    "place": "Hanamkonda, Warangal, Telangana"
+  },
+  "floatingWhatsapp": "Chat with the clinic on WhatsApp",
+  "credit": {
+    "text": "Developed & managed by",
+    "name": "Synapstat",
+    "url": "https://synapstat.in"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "_comment": "Each condition's id is what the Questions section receives as ?reason=<id>, so keep ids short and stable. Sentences and signs stay [DRAFT] until the doctor approves them. No brand names, and never 'cure' or 'permanent'.",
+  "heading": "Conditions we treat",
+  "intro": "[DRAFT] Lung and breathing problems often overlap. If you are not sure which applies, describe your symptoms at your visit.",
+  "signsLabel": "Common signs",
+  "askLabel": "Ask about this",
+  "notSure": {
+    "title": "Not sure which applies?",
+    "body": "[DRAFT] Many breathing symptoms overlap. Send a short question and the clinic will help you decide where to start.",
+    "link": "Ask a question"
+  },
+  "items": [
+    {
+      "id": "asthma",
+      "name": "Asthma",
+      "explanation": [
+        "[DRAFT] Asthma causes the airways to narrow and swell, which can make breathing wheezy or tight.",
+        "[DRAFT] Symptoms often come and go, and they can be controlled with the right inhaler plan and triggers identified."
+      ],
+      "signs": [
+        "[DRAFT] Night-time cough",
+        "[DRAFT] Wheeze after exercise or cold air",
+        "[DRAFT] Breathlessness with colds"
+      ]
+    },
+    {
+      "id": "copd",
+      "name": "COPD",
+      "explanation": [
+        "[DRAFT] COPD is a long-term lung condition in which the airways are damaged, most often by smoking or by years of smoke from cooking fires.",
+        "[DRAFT] Breathing gets harder slowly, but treatment and breathing exercises can help you stay active."
+      ],
+      "signs": [
+        "[DRAFT] Breathlessness when walking or climbing stairs",
+        "[DRAFT] A cough with phlegm on most mornings",
+        "[DRAFT] Chest infections that take longer to clear"
+      ]
+    },
+    {
+      "id": "allergy",
+      "name": "Allergy and allergic cough",
+      "explanation": [
+        "[DRAFT] An allergy is the body over-reacting to something harmless, such as dust mites, pollen or mould.",
+        "[DRAFT] In the nose and chest it can cause sneezing, a blocked nose and a dry cough that keeps coming back."
+      ],
+      "signs": [
+        "[DRAFT] Sneezing or a runny nose in certain seasons or places",
+        "[DRAFT] A dry, tickly cough, often at night",
+        "[DRAFT] Itchy eyes or throat"
+      ]
+    },
+    {
+      "id": "cough",
+      "name": "Chronic or persistent cough",
+      "explanation": [
+        "[DRAFT] A cough that lasts two weeks or more needs a proper check, not just another cough syrup.",
+        "[DRAFT] Common causes include asthma, allergy, acid reflux and infections, including tuberculosis."
+      ],
+      "signs": [
+        "[DRAFT] A cough that has lasted two weeks or more",
+        "[DRAFT] Coughing that disturbs your sleep",
+        "[DRAFT] A tickle or throat-clearing that keeps returning"
+      ]
+    },
+    {
+      "id": "tb",
+      "name": "Tuberculosis follow-up",
+      "explanation": [
+        "[DRAFT] Tuberculosis treatment runs for several months, and regular check-ups help make sure the medicines are working and are not causing side effects.",
+        "[DRAFT] We also see patients whose symptoms continue after treatment has finished."
+      ],
+      "signs": [
+        "[DRAFT] Cough or fever that returns during or after treatment",
+        "[DRAFT] Weight loss or poor appetite",
+        "[DRAFT] Side effects such as nausea, joint pain or yellow eyes"
+      ]
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep-related breathing: snoring and sleep apnoea",
+      "explanation": [
+        "[DRAFT] In sleep apnoea, the throat narrows or closes during sleep, so breathing stops and starts through the night.",
+        "[DRAFT] It leaves people tired during the day and is linked to high blood pressure."
+      ],
+      "signs": [
+        "[DRAFT] Loud snoring, with pauses that others notice",
+        "[DRAFT] Waking unrefreshed or with a headache",
+        "[DRAFT] Sleepiness during the day, even while driving"
+      ]
+    }
+  ]
+}

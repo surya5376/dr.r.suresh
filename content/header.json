@@ -1,0 +1,40 @@
+{
+  "skipLink": "Skip to main content",
+  "wordmark": {
+    "homeLabel": "Shri Shri Pulmocare & Allergy Clinic, home"
+  },
+  "nav": {
+    "label": "Main",
+    "items": [
+      {
+        "label": "About",
+        "href": "/#about"
+      },
+      {
+        "label": "Conditions",
+        "href": "/#conditions"
+      },
+      {
+        "label": "Visit",
+        "href": "/#visit"
+      },
+      {
+        "label": "Questions",
+        "href": "/#questions"
+      }
+    ]
+  },
+  "call": {
+    "label": "Call",
+    "ariaLabel": "Call the clinic"
+  },
+  "book": {
+    "label": "Book a visit",
+    "href": "/#book"
+  },
+  "menu": {
+    "openLabel": "Menu",
+    "closeLabel": "Close",
+    "title": "Site menu"
+  }
+}

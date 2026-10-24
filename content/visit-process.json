@@ -1,0 +1,33 @@
+{
+  "_comment": "Each step describes how the clinic works, so it carries two markers: [DRAFT] for the doctor to approve the wording and [CONFIRM] for the clinic to confirm it is accurate. Review mode outlines [CONFIRM] items until the marker is removed. Do not promise that any test is available, and do not name equipment brands.",
+  "heading": "What happens at your first visit",
+  "intro": "[DRAFT] Here is what usually happens, step by step, so you know what to expect.",
+  "steps": [
+    {
+      "title": "[DRAFT] [CONFIRM] Arrive and register",
+      "text": [
+        "[DRAFT] [CONFIRM] Bring any previous prescriptions, reports and inhalers you use."
+      ]
+    },
+    {
+      "title": "[DRAFT] [CONFIRM] Talk it through",
+      "text": [
+        "[DRAFT] [CONFIRM] The doctor asks about your symptoms, history and daily life."
+      ]
+    },
+    {
+      "title": "[DRAFT] [CONFIRM] Examine and test, if needed",
+      "text": [
+        "[DRAFT] [CONFIRM] Some visits include a breathing test or chest examination.",
+        "[DRAFT] [CONFIRM] You'll be told why before anything is done."
+      ]
+    },
+    {
+      "title": "[DRAFT] [CONFIRM] Agree a plan",
+      "text": [
+        "[DRAFT] [CONFIRM] You leave with written instructions and a follow-up date."
+      ]
+    }
+  ],
+  "pendingNote": "Awaiting confirmation from the clinic"
+}

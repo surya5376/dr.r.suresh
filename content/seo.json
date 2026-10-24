@@ -1,0 +1,14 @@
+{
+  "_comment": "Search and sharing text. Keep the title under 60 characters and the description between 150 and 160, with no superlatives. The share image is built from the doctor's photo in site.json; until there is one, it uses a plain teal design.",
+  "home": {
+    "title": "{doctor} | Pulmonologist in Hanamkonda, Warangal",
+    "description": "[DRAFT] {doctor}, MD (Pulmonary Medicine), treats asthma, COPD, allergy, chronic cough, tuberculosis and sleep apnoea at a clinic in Hanamkonda, Warangal."
+  },
+  "shareImage": {
+    "alt": "Shri Shri Pulmocare & Allergy Clinic: {doctor}, MD (Pulmonary Medicine), Hanamkonda, Warangal",
+    "eyebrow": "Pulmonology · Allergy · Sleep",
+    "doctor": "{doctor}, MD (Pulmonary Medicine)",
+    "place": "Hanamkonda, Warangal"
+  },
+  "jobTitle": "Pulmonologist"
+}

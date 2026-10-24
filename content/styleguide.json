@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "title": "Design foundations"
+  },
+  "intro": {
+    "eyebrow": "Part 0 · Design foundations",
+    "title": "How the website will look and read",
+    "body": [
+      "This page shows the colours, type and buttons that every section will use.",
+      "The sample sentences are placeholders for the doctor to review. They are not final copy."
+    ]
+  },
+  "colour": {
+    "title": "Colour",
+    "body": "Six colours, each with one job. Contrast is checked against the background each colour sits on.",
+    "roles": {
+      "ink": { "name": "Ink", "role": "All body text and headings." },
+      "paper": { "name": "Paper", "role": "Page background. A warm off-white, easier on the eyes than pure white." },
+      "teal": { "name": "Teal", "role": "Primary colour. Links, secondary buttons and dark panels." },
+      "teal-soft": { "name": "Teal soft", "role": "Tinted panels that group related information." },
+      "sage": { "name": "Sage", "role": "Accent, used sparingly. Small markers and rules, never text." },
+      "clay": { "name": "Clay", "role": "The one warm accent, kept for calls to action only." },
+      "clay-deep": { "name": "Clay, deepened", "role": "Proposed. Clay darkened so white button text is readable. Needs your approval." }
+    },
+    "whiteName": "White",
+    "pairLabel": "{fg} on {bg}: {ratio}:1",
+    "contrastLabels": {
+      "pass": "Passes AA",
+      "large": "AA for large text only",
+      "fail": "Not for text"
+    }
+  },
+  "type": {
+    "title": "Type",
+    "body": "Newsreader for headings, Inter for reading. Headings grow with the screen; body text stays at a comfortable size.",
+    "specimens": [
+      {
+        "level": "display",
+        "label": "Display",
+        "spec": "Newsreader 400 · 72px desktop, 44px phone",
+        "sample": "[DRAFT] Breathing should not be hard work."
+      },
+      {
+        "level": "h1",
+        "label": "Heading 1",
+        "spec": "Newsreader 400 · 56px desktop, 38px phone",
+        "sample": "[DRAFT] Asthma, allergy and sleep care in Hanamkonda."
+      },
+      {
+        "level": "h2",
+        "label": "Heading 2",
+        "spec": "Newsreader 500 · 44px desktop, 32px phone",
+        "sample": "What to expect at your first visit"
+      },
+      {
+        "level": "h3",
+        "label": "Heading 3",
+        "spec": "Newsreader 500 · 28px desktop, 24px phone",
+        "sample": "[DRAFT] Snoring that wakes the house"
+      }
+    ],
+    "bodyText": {
+      "label": "Body",
+      "spec": "Inter 400 · 18px desktop, 17px phone · line height 1.65 · at most 66 characters a line",
+      "sample": [
+        "[DRAFT] A cough that lasts two weeks or more needs a proper check.",
+        "[DRAFT] In India, that check includes a test for tuberculosis.",
+        "[DRAFT] Often the cause turns out to be something else, such as asthma, allergy or acid reflux.",
+        "[DRAFT] Bring your old X-rays, reports and the medicines you take, so we can see what has already been tried."
+      ]
+    },
+    "small": {
+      "label": "Small",
+      "spec": "Inter 400 · 15px · captions and notes",
+      "sample": "Clinic hours and phone number to be confirmed."
+    }
+  },
+  "buttons": {
+    "title": "Buttons",
+    "body": "Clay marks the one action we most want on a screen. Everything else is teal. Every button is at least 48px tall, so it is easy to tap.",
+    "labels": {
+      "primary": "Book an appointment",
+      "secondary": "Call the clinic",
+      "outline": "Get directions",
+      "text": "Read about asthma",
+      "disabled": "Unavailable"
+    },
+    "onPaper": "On paper",
+    "onTint": "On a tinted panel",
+    "onTeal": "On teal",
+    "clayNote": {
+      "title": "A decision for you",
+      "body": [
+        "White text on the clay you specified (#B8704F) reaches a contrast of {specRatio}:1.",
+        "The accessibility standard (WCAG AA) asks for 4.5:1 on button-sized text.",
+        "The deepened clay (#9A5638) reaches {deepRatio}:1 and keeps the same warmth. The buttons above use it.",
+        "If you prefer the original, we can keep it with larger, bold button text instead."
+      ],
+      "specLabel": "Clay as specified",
+      "deepLabel": "Clay, deepened"
+    }
+  },
+  "panels": {
+    "title": "Panels",
+    "body": "A tinted panel groups information that belongs together. A teal panel is for the one thing a patient should not miss.",
+    "tint": {
+      "title": "What to bring to your first visit",
+      "items": [
+        "[DRAFT] All the medicines you take now, or their strips and bottles",
+        "[DRAFT] Any inhalers and spacers you use, so we can check how you use them",
+        "[DRAFT] Old X-rays, CT scans and their reports",
+        "[DRAFT] Earlier prescriptions and hospital discharge summaries"
+      ]
+    },
+    "teal": {
+      "title": "Find us in Hanamkonda",
+      "body": "Ground floor, Friends Plaza, Kakaji Nagar Colony."
+    }
+  },
+  "layout": {
+    "title": "Grid and spacing",
+    "body": [
+      "Content sits on a 12-column grid, 1200px wide, with 24px gutters. On tablets it folds to 8 columns and on phones to 4.",
+      "Every space is a multiple of 8px. Sections have 96px of room above and below on desktop, and 64px on phones."
+    ],
+    "gridLabel": "Columns at this screen width",
+    "spacingLabel": "Spacing scale"
+  },
+  "motion": {
+    "title": "Motion",
+    "body": [
+      "Each section fades up once as it comes into view. It takes 400 milliseconds.",
+      "If a phone or computer is set to reduce motion, sections simply appear. Nothing else on the site moves."
+    ]
+  }
+}
