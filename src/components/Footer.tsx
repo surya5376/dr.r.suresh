@@ -1,30 +1,14 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Container } from "@/components/Container";
-import { ExternalLinkIcon, InstagramColorIcon, NavigateIcon, PhoneIcon, WhatsAppIcon, YouTubeColorIcon } from "@/components/icons";
-import {
-  conditions,
-  fill,
-  footer,
-  isSupplied,
-  phoneDisplay,
-  phoneHref,
-  site,
-  socialLinks,
-  text,
-  whatsappHref,
-} from "@/lib/content";
+import { ExternalLinkIcon, NavigateIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
+import { SocialLinks } from "@/components/SocialLinks";
+import { conditions, fill, footer, isSupplied, phoneDisplay, phoneHref, site, text, whatsappHref } from "@/lib/content";
 import { pendingOutline, reviewMode, shows } from "@/lib/review";
 // The lung mark alone: the full logo's navy lettering would not read on the dark teal.
 import logoMark from "../../public/logo-mark.png";
-
-// In each platform's own colours, on white circles so they stand out clearly on the dark teal.
-const socialIcons: Record<"youtube" | "instagram", ComponentType<{ className?: string }>> = {
-  youtube: YouTubeColorIcon,
-  instagram: InstagramColorIcon,
-};
 
 /**
  * The current year for the copyright line, worked out at build time. The longest cache profile keeps
@@ -70,7 +54,6 @@ export async function Footer() {
   const year = await buildYear();
   const call = phoneHref();
   const whatsapp = whatsappHref(footer.actionBar.whatsappMessage);
-  const social = socialLinks();
   const reg = footer.registration;
   const regSupplied = isSupplied(reg.value);
   const iconLink = `gap-1.5 ${link}`;
@@ -93,28 +76,7 @@ export async function Footer() {
           <p className="mt-3 font-serif text-h3 text-sage italic">{footer.tagline}</p>
           <p className="mt-2 max-w-[28rem] text-small text-paper/80">{text(site.description)}</p>
 
-          {social.length > 0 && (
-            <ul className="mt-4 flex gap-1.5">
-              {social.map((s) => {
-                const Icon = socialIcons[s.network];
-                return (
-                  <li key={s.network}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex size-6 items-center justify-center rounded-full bg-white shadow-sm hover:bg-paper"
-                    >
-                      <Icon className="size-3" />
-                      <span className="sr-only">
-                        {footer.social[s.network]} {footer.newTab}
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          <SocialLinks className="mt-4" />
         </div>
 
         <div className="lg:col-span-2">
@@ -139,7 +101,7 @@ export async function Footer() {
             {conditions.items.map((c) => (
               <li key={c.id}>
                 {/* Lands on that condition's card. */}
-                <Link href={`/#condition-${c.id}`} className={`text-paper/90 ${link}`}>
+                <Link href={`/services#condition-${c.id}`} className={`text-paper/90 ${link}`}>
                   {c.name}
                 </Link>
               </li>
@@ -152,7 +114,7 @@ export async function Footer() {
             {shows(call !== null) && (
               <li>
                 <Pending pending={!call}>
-                  <a href={call ?? "/#visit"} className={iconLink}>
+                  <a href={call ?? "/#map"} className={iconLink}>
                     <PhoneIcon className="size-2.5 shrink-0 text-sage" />
                     <span className="sr-only">{footer.contact.call} </span>
                     {phoneDisplay}
@@ -162,14 +124,14 @@ export async function Footer() {
             )}
             {shows(whatsapp !== null) && (
               <li>
-                <a href={whatsapp ?? "/#book"} className={iconLink}>
+                <a href={whatsapp ?? "/book"} className={iconLink}>
                   <WhatsAppIcon className="size-2.5 shrink-0 text-sage" />
                   {footer.contact.whatsapp}
                 </a>
               </li>
             )}
             <li>
-              <Link href="/#visit" className={iconLink}>
+              <Link href="/#map" className={iconLink}>
                 <NavigateIcon className="size-2.5 shrink-0 text-sage" />
                 <span>
                   {footer.contact.place}
@@ -206,7 +168,7 @@ export async function Footer() {
                 href={footer.credit.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-medium text-sage underline-offset-4 hover:underline"
+                className="relative inline-flex items-center gap-0.5 font-medium text-sage underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:underline"
               >
                 {footer.credit.name}
                 <ExternalLinkIcon className="size-1.5" />

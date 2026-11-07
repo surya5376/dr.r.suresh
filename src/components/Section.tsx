@@ -7,6 +7,7 @@ type SectionProps = {
   id?: string;
   className?: string;
   "aria-labelledby"?: string;
+  "aria-label"?: string;
   /** Fade up once on entry. Turn off for the first section on a page so it paints straight away. */
   reveal?: boolean;
   /** A thin band: 40px top and bottom on phones, 48px from tablets up. */

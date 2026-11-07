@@ -19,7 +19,7 @@ export function Booking() {
   const [privacyBefore, privacyAfter] = text(booking.privacy.text).split("{link}");
 
   return (
-    <Section divider id="book" aria-labelledby="book-title">
+    <Section reveal={false} id="book" aria-labelledby="book-title">
       <Container>
         {/*
           A centred column about 830px wide: heading, intro and the WhatsApp and call buttons, then the
@@ -27,20 +27,20 @@ export function Booking() {
         */}
         <div className="mx-auto max-w-[52rem]">
           <div className="md:text-center">
-            <h2 id="book-title" className="text-h2 font-medium">
+            <h1 id="book-title" className="text-h1">
               {booking.heading}
-            </h2>
+            </h1>
             <p className="mt-2 max-w-measure text-lead text-ink/80 md:mx-auto">{text(booking.intro)}</p>
           </div>
 
           {shows(!contactPending) && (
             <div className={`mt-4 ${reviewOutline(contactPending)}`}>
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap md:justify-center">
-                <Button variant="secondary" size="lg" href={whatsapp ?? "/#book"} className="w-full sm:w-auto">
+                <Button variant="secondary" size="lg" href={whatsapp ?? "/book"} className="w-full sm:w-auto">
                   <WhatsAppIcon className="size-2.5" />
                   {booking.whatsapp.label}
                 </Button>
-                <Button variant="outline" size="lg" href={call ?? "/#book"} className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" href={call ?? "/book"} className="w-full sm:w-auto">
                   <PhoneIcon className="size-2.5" />
                   {fill(booking.call.label, { phone: phoneDisplay })}
                 </Button>
@@ -58,14 +58,14 @@ export function Booking() {
                 // Only passed in review mode, so the note never reaches the live page.
                 devNote={reviewMode ? booking.devNoteMissingEndpoint : ""}
                 endpoint={endpoint}
-                callHref={call ?? "/#visit"}
+                callHref={call ?? "/#map"}
                 privacyNoteId={PRIVACY_NOTE_ID}
               />
             </div>
           </div>
           <p id={PRIVACY_NOTE_ID} className="mt-2 text-small text-ink/80 md:text-center">
             {privacyBefore}
-            <Link href={booking.privacy.href} className="text-teal underline underline-offset-4">
+            <Link href={booking.privacy.href} className="relative text-teal underline underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']">
               {booking.privacy.link}
             </Link>
             {privacyAfter !== undefined && <Fragment>{privacyAfter}</Fragment>}

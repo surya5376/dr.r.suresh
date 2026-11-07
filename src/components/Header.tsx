@@ -7,17 +7,17 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { CloseIcon, MenuIcon, PhoneIcon } from "@/components/icons";
-import type { HeaderContent } from "@/lib/content";
+import type { HeaderContent, NavItem } from "@/lib/content";
 // The clinic's logo, cropped to its artwork (1000×248). A static import gives Next its true size.
 import logo from "../../public/logo.png";
 
 type HeaderProps = {
   content: HeaderContent;
+  /** The menu links, from site.json → navigation. */
+  items: NavItem[];
   /** tel: link, or null while the number is still a placeholder. */
   callHref: string | null;
 };
-
-const sectionId = (href: string) => href.split("#")[1] ?? "";
 
 /** True once the page has scrolled at all. Watches a 1px marker at the very top of the page. */
 function useScrolled() {
@@ -33,40 +33,6 @@ function useScrolled() {
   }, []);
 
   return { marker, scrolled };
-}
-
-/** The section currently under the header, by id. Null on pages without those sections. */
-function useActiveSection(ids: string[]): string | null {
-  const pathname = usePathname();
-  const [state, setState] = useState<{ pathname: string; id: string | null }>({ pathname, id: null });
-  const key = ids.join(",");
-
-  useEffect(() => {
-    const sections = key
-      .split(",")
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
-
-    const visible = new Set<string>();
-    // A band from just under the 80px header down to 45% of the screen.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        // The last one in page order wins. When a link brings a section to the top, the previous
-        // section's bottom edge still touches the band, and must not keep the highlight.
-        setState({ pathname, id: sections.findLast((s) => visible.has(s.id))?.id ?? null });
-      },
-      { rootMargin: "-80px 0px -55% 0px" },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, [key, pathname]);
-
-  return state.pathname === pathname ? state.id : null;
 }
 
 /**
@@ -88,10 +54,9 @@ function Wordmark({ content, onClick }: { content: HeaderContent["wordmark"]; on
   );
 }
 
-export function Header({ content, callHref }: HeaderProps) {
+export function Header({ content, items, callHref }: HeaderProps) {
   const { marker, scrolled } = useScrolled();
-  const items = content.nav.items;
-  const active = useActiveSection(items.map((item) => sectionId(item.href)));
+  const pathname = usePathname();
 
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -127,7 +92,8 @@ export function Header({ content, callHref }: HeaderProps) {
     return () => desktop.removeEventListener("change", onChange);
   }, []);
 
-  const isActive = (href: string) => active !== null && sectionId(href) === active;
+  // A section stays lit on the pages beneath it, so a blog post keeps "Blog" highlighted.
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
     <>
@@ -146,7 +112,7 @@ export function Header({ content, callHref }: HeaderProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={isActive(item.href) ? "true" : undefined}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     className={`inline-flex min-h-6 items-center px-1.5 font-medium underline-offset-8 ${
                       isActive(item.href)
                         ? "text-teal underline decoration-2"
@@ -169,7 +135,12 @@ export function Header({ content, callHref }: HeaderProps) {
               {content.call.label}
             </a>
             <span className="hidden lg:block">
-              <Button variant="secondary" href={content.book.href}>
+              <Button
+                variant="secondary"
+                href={content.book.href}
+                current={isActive(content.book.href)}
+                className={isActive(content.book.href) ? "underline decoration-2 underline-offset-4" : ""}
+              >
                 {content.book.label}
               </Button>
             </span>
@@ -230,7 +201,7 @@ export function Header({ content, callHref }: HeaderProps) {
                     <Link
                       href={item.href}
                       onClick={closeMenu}
-                      aria-current={isActive(item.href) ? "true" : undefined}
+                      aria-current={isActive(item.href) ? "page" : undefined}
                       className={`flex min-h-7 items-center py-1 font-serif text-h3 ${
                         isActive(item.href) ? "text-teal underline decoration-2 underline-offset-8" : ""
                       }`}
@@ -242,8 +213,12 @@ export function Header({ content, callHref }: HeaderProps) {
               </ul>
             </nav>
 
-            <div className="mt-auto pt-6">
-              <Button variant="secondary" size="lg" href={content.book.href} onClick={closeMenu} className="w-full">
+            <div className="mt-auto flex flex-col gap-2 pt-6">
+              <Button variant="outline" size="lg" href={call} onClick={closeMenu} className="w-full">
+                <PhoneIcon className="size-2.5" />
+                {content.call.label}
+              </Button>
+              <Button variant="secondary" size="lg" href={content.book.href} onClick={closeMenu} current={isActive(content.book.href)} className="w-full">
                 {content.book.label}
               </Button>
             </div>

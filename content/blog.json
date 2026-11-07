@@ -1,0 +1,11 @@
+{
+  "_comment": "Words for the blog pages. Each post is its own file in content/blog/ and appears only when its 'published' is true. Review mode also lists unpublished posts.",
+  "heading": "Blog",
+  "intro": "[DRAFT] Short articles in plain words about lung health, allergy and breathing problems during sleep.",
+  "empty": "Articles coming soon",
+  "readingTime": "{minutes} min read",
+  "readPost": "Read article",
+  "back": "Back to all articles",
+  "unpublishedBadge": "Not published",
+  "draftBadge": "Awaiting the doctor's approval"
+}

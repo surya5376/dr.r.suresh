@@ -23,8 +23,7 @@
   },
   "map": {
     "title": "Map showing where the clinic is",
-    "note": "The map comes from Google. Loading it lets Google know you visited this page.",
-    "load": "Load map"
+    "open": "Open in Google Maps"
   },
   "pendingNote": "Awaiting confirmation from the clinic"
 }

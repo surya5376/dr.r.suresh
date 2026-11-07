@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "text";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "text" | "inverse";
 
 type ButtonProps = {
   children: ReactNode;
@@ -13,6 +13,8 @@ type ButtonProps = {
   /** Opens an external link in a new tab. The text is read to screen readers only, e.g. "(opens in a new tab)". */
   newTab?: string;
   onClick?: () => void;
+  /** Marks a link to the page being viewed. */
+  current?: boolean;
   /** For a button that submits a form. Ignored for links. */
   type?: "button" | "submit";
   disabled?: boolean;
@@ -34,6 +36,8 @@ const variants: Record<ButtonVariant, string> = {
   secondary: `${base} px-3 py-1.5 bg-teal text-white hover:bg-teal-deep`,
   outline: `${base} px-3 py-1.5 border border-teal text-teal hover:bg-teal-soft`,
   text: `${base} px-0.5 text-teal underline decoration-1 underline-offset-4 hover:decoration-2`,
+  // For teal backgrounds, where the other styles lack contrast.
+  inverse: `${base} px-3 py-1.5 bg-paper text-teal hover:bg-teal-soft`,
 };
 
 export function Button({
@@ -43,6 +47,7 @@ export function Button({
   href,
   newTab,
   onClick,
+  current,
   type = "button",
   disabled,
   className = "",
@@ -51,7 +56,7 @@ export function Button({
 
   if (href && !disabled) {
     return href.startsWith("/") ? (
-      <Link href={href} onClick={onClick} className={classes}>
+      <Link href={href} onClick={onClick} aria-current={current ? "page" : undefined} className={classes}>
         {children}
       </Link>
     ) : (

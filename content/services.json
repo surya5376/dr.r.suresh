@@ -1,0 +1,62 @@
+{
+  "_comment": "The services list on /services. 'text' describes the service. 'test' names a test or piece of equipment: while it is marked [CONFIRM WITH CLINIC] it stays off the live site and is outlined in review mode, because the clinic has not said what it offers. Remove the marker only once the clinic confirms it. No equipment brands, no promised outcomes.",
+  "heading": "Services",
+  "intro": "[DRAFT] Care for lung, allergy and sleep-related breathing problems, from your first visit to follow-up.",
+  "pendingNote": "Awaiting confirmation from the clinic",
+  "items": [
+    {
+      "id": "consultations",
+      "name": "Consultations",
+      "text": [
+        "[DRAFT] See the doctor in person about a cough, breathlessness, wheeze (a whistling sound as you breathe), chest symptoms or allergy."
+      ]
+    },
+    {
+      "id": "follow-up",
+      "name": "Follow-up care",
+      "text": [
+        "[DRAFT] Return visits to check how your treatment is working, and to change it if needed."
+      ]
+    },
+    {
+      "id": "allergy",
+      "name": "Allergy assessment",
+      "text": [
+        "[DRAFT] The doctor goes through your symptoms and what seems to set them off at home, at work or in certain seasons."
+      ],
+      "test": "[DRAFT] [CONFIRM WITH CLINIC] Allergy tests, if the doctor advises them."
+    },
+    {
+      "id": "asthma-copd",
+      "name": "Asthma and COPD management",
+      "text": [
+        "[DRAFT] Ongoing care for asthma and COPD, a long-term lung disease that makes breathing harder over time.",
+        "[DRAFT] Each review checks how you use your inhaler, what sets off your symptoms and how you are doing."
+      ],
+      "test": "[DRAFT] [CONFIRM WITH CLINIC] A breathing test called spirometry, where you blow into a tube to measure how your lungs work, if the doctor advises it."
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep-related breathing review",
+      "text": [
+        "[DRAFT] A check of your snoring, daytime sleepiness and any pauses in your breathing that others have noticed at night."
+      ],
+      "test": "[DRAFT] [CONFIRM WITH CLINIC] A sleep study, which records your breathing overnight, and advice on breathing devices, if the doctor advises them."
+    },
+    {
+      "id": "tb",
+      "name": "TB follow-up",
+      "text": [
+        "[DRAFT] Check-ups during and after treatment for tuberculosis (TB), an infection that usually affects the lungs.",
+        "[DRAFT] The doctor also checks for side effects of the medicines."
+      ],
+      "test": "[DRAFT] [CONFIRM WITH CLINIC] A chest X-ray or a sputum test, which checks the mucus you cough up, if the doctor advises it."
+    }
+  ],
+  "book": {
+    "heading": "Ready to book?",
+    "body": "[DRAFT] Send a few details, and the clinic will call or message you to fix a time.",
+    "label": "Book a visit",
+    "href": "/book"
+  }
+}

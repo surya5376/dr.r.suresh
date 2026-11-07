@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { About } from "@/components/About";
-import { Booking } from "@/components/Booking";
-import { Conditions } from "@/components/Conditions";
 import { Hero } from "@/components/Hero";
+import { AboutTeaser, ClinicPhotos, MissionVision, WhatsAppBand, YearsBand } from "@/components/HomeSections";
 import { JsonLd } from "@/components/JsonLd";
-import { Questions } from "@/components/Questions";
 import { Visit } from "@/components/Visit";
-import { VisitProcess } from "@/components/VisitProcess";
 import { seo, shareDefaults, text } from "@/lib/content";
 import { homeJsonLd } from "@/lib/structured-data";
 
@@ -26,12 +22,12 @@ export default function Home() {
     <main id="main" tabIndex={-1} className="focus:outline-none">
       <JsonLd data={homeJsonLd()} />
       <Hero />
-      <About />
-      <Conditions />
-      <VisitProcess />
-      <Booking />
+      <YearsBand />
+      <MissionVision />
+      <AboutTeaser />
       <Visit />
-      <Questions />
+      <ClinicPhotos />
+      <WhatsAppBand />
     </main>
   );
 }

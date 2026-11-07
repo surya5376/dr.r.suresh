@@ -14,13 +14,16 @@
 
   "eyebrow": "Pulmonology · Allergy · Sleep",
   "headline": "[DRAFT] Breathing problems deserve a clear diagnosis.",
-  "subline": "[DRAFT] {doctor} treats asthma, COPD, allergy, chronic cough and sleep-related breathing problems at a calm, unhurried clinic in Hanamkonda.",
+  "subline": [
+    "[DRAFT] {doctor} treats asthma, COPD (a long-term lung disease), allergy, long-lasting cough and breathing problems during sleep.",
+    "[DRAFT] His clinic in Hanamkonda is calm, and you are not rushed."
+  ],
   "actions": {
     "book": "Book a consultation",
     "call": "Call the clinic",
     "whatsappMessage": "Hello, I would like to book a consultation with {doctor}.\nName:\nPreferred day:"
   },
-  "reassurance": "[DRAFT] Consultations in person. Follow-ups can be arranged on WhatsApp.",
+  "reassurance": "[DRAFT] You see the doctor in person. You can arrange follow-ups on WhatsApp.",
   "portrait": {
     "alt": "{doctor}, pulmonologist",
     "_captionNote": "Shown under the photo: the name, then the designation followed by the qualifications from site.json.",

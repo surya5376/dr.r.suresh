@@ -8,8 +8,8 @@ import { confirm, phoneHref, questions, text, whatsappHref } from "@/lib/content
 import { reviewMode } from "@/lib/review";
 import { faqJsonLd } from "@/lib/structured-data";
 
-// Until the clinic supplies its numbers, both contact links lead to the Visit section.
-const FALLBACK_HREF = "/#visit";
+// Until the clinic supplies its numbers, both contact links lead to the map section.
+const FALLBACK_HREF = "/#map";
 
 /** The questions to show. Ones awaiting the clinic show too; review mode outlines them. */
 function visibleItems(): AccordionItem[] {
@@ -47,7 +47,7 @@ function ContactLine() {
           <a
             key={i}
             href={links[part].href}
-            className="inline-flex items-center gap-0.5 font-medium text-teal underline underline-offset-4 hover:decoration-2"
+            className="inline-flex min-h-[44px] items-center gap-0.5 font-medium text-teal underline underline-offset-4 hover:decoration-2"
           >
             {links[part].icon}
             {links[part].label}

@@ -1,5 +1,5 @@
 {
-  "_comment": "Clinic facts (name, address, phone, hours, social links) come from content/site.json; the condition list comes from conditions.json. A social link shows only when its URL is set. The registration number shows only when supplied.",
+  "_comment": "Clinic facts (name, address, phone, hours, social links) come from content/site.json; the condition list comes from conditions.json. A social link shows only when its URL is set. The registration number shows only when supplied. The credit line is an open decision for the owner (see CLIENT_TODO.md).",
   "label": "Site footer",
   "columns": {
     "links": "Quick links",
@@ -9,23 +9,23 @@
   "links": [
     {
       "label": "About",
-      "href": "/#about"
+      "href": "/about"
     },
     {
-      "label": "Conditions",
-      "href": "/#conditions"
+      "label": "Services",
+      "href": "/services"
     },
     {
       "label": "Your first visit",
-      "href": "/#visit-process"
-    },
-    {
-      "label": "Visit the clinic",
-      "href": "/#visit"
+      "href": "/services#visit-process"
     },
     {
       "label": "Questions",
-      "href": "/#questions"
+      "href": "/services#questions"
+    },
+    {
+      "label": "Visit the clinic",
+      "href": "/#map"
     }
   ],
   "newTab": "(opens in a new tab)",
@@ -44,7 +44,7 @@
       "href": "/terms"
     }
   ],
-  "disclaimer": "This website gives general information and does not replace a consultation with a doctor. For a breathing emergency, call 108 or go to the nearest hospital.",
+  "disclaimer": "This website gives general information and does not replace a consultation with a doctor. For a breathing emergency, call 112 or 108 (ambulance), or go to the nearest hospital.",
   "actionBar": {
     "label": "Contact the clinic",
     "call": "Call",
@@ -60,7 +60,7 @@
   "tagline": "Pulmonology · Allergy · Sleep",
   "bookLink": {
     "label": "Book a consultation",
-    "href": "/#book"
+    "href": "/book"
   },
   "contact": {
     "call": "Call",

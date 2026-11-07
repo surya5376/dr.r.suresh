@@ -1,61 +1,82 @@
 import rawAbout from "@content/about.json";
+import rawBlog from "@content/blog.json";
 import rawBooking from "@content/booking.json";
 import rawConditions from "@content/conditions.json";
 import rawFooter from "@content/footer.json";
+import rawGallery from "@content/gallery.json";
 import rawHeader from "@content/header.json";
 import rawHero from "@content/hero.json";
+import rawHome from "@content/home.json";
 import rawPrivacy from "@content/privacy.json";
 import rawQuestions from "@content/questions.json";
 import rawSeo from "@content/seo.json";
+import rawServices from "@content/services.json";
 import rawSite from "@content/site.json";
 import rawStyleguide from "@content/styleguide.json";
 import rawTerms from "@content/terms.json";
 import rawVisit from "@content/visit.json";
 import rawVisitProcess from "@content/visit-process.json";
+import rawWhyUs from "@content/why-us.json";
 
 /**
  * The doctor's name lives in one place (site.json → doctor.displayName). Copy elsewhere writes
  * {doctor}, filled in here as the content loads, so a change of name is a one-line edit.
  */
-function withDoctor<T>(data: T): T {
+export function withDoctor<T>(data: T): T {
   const name = JSON.stringify(rawSite.doctor.displayName).slice(1, -1);
   return JSON.parse(JSON.stringify(data).replaceAll("{doctor}", name)) as T;
 }
 
 const about = withDoctor(rawAbout);
+const blog = withDoctor(rawBlog);
 const booking = withDoctor(rawBooking);
 const conditions = withDoctor(rawConditions);
 const footer = withDoctor(rawFooter);
+const gallery = withDoctor(rawGallery);
 const header = withDoctor(rawHeader);
 const hero = withDoctor(rawHero);
+const home = withDoctor(rawHome);
 const privacy = withDoctor(rawPrivacy);
 const questions = withDoctor(rawQuestions);
 const seo = withDoctor(rawSeo);
+const services = withDoctor(rawServices);
 const site = withDoctor(rawSite);
 const styleguide = withDoctor(rawStyleguide);
 const terms = withDoctor(rawTerms);
 const visit = withDoctor(rawVisit);
 const visitProcess = withDoctor(rawVisitProcess);
+const whyUs = withDoctor(rawWhyUs);
 
 export {
   about,
+  blog,
   booking,
   conditions,
   footer,
+  gallery,
   header,
   hero,
+  home,
   privacy,
   questions,
   seo,
+  services,
   site,
   styleguide,
   terms,
   visit,
   visitProcess,
+  whyUs,
 };
 
 export type HeaderContent = typeof header;
 export type BookingContent = typeof booking;
+export type NavItem = (typeof site.navigation)[number];
+
+/** The doctor's photo, or null while site.json → DOCTOR_PHOTO_ENABLED is off or no photo is set. */
+export function doctorPhoto(): string | null {
+  return site.DOCTOR_PHOTO_ENABLED && isSupplied(site.doctor.photo) ? site.doctor.photo : null;
+}
 
 /** True while a fact is still a placeholder such as "[PHONE]". */
 export function isPlaceholder(value: string): boolean {
@@ -119,23 +140,24 @@ export function directions(): { href: string; pending: boolean } {
   };
 }
 
-/** The clinic number as people read it, e.g. "+91 99630 60098". */
-export const phoneDisplay = site.contact.phoneDisplay;
+/** The clinic number as people read it, e.g. "+91 99630 60098". The links below are built from it. */
+export const phoneDisplay = site.contact.phone;
 
-/** tel: link for the clinic phone (site.json → contact.phoneTel), or null if none is set. */
+/** The number as digits with the country code, or null if none is set. */
+const phoneDigits = isSupplied(phoneDisplay) ? phoneDisplay.replace(/\D/g, "") : null;
+
+/** tel: link for the clinic phone (site.json → contact.phone), or null if none is set. */
 export function phoneHref(): string | null {
-  const tel = site.contact.phoneTel;
-  return isSupplied(tel) ? `tel:${tel}` : null;
+  return phoneDigits ? `tel:+${phoneDigits}` : null;
 }
 
 /**
- * WhatsApp chat link (site.json → contact.whatsappNumber), with a message already typed when one
+ * WhatsApp chat link (site.json → contact.phone), with a message already typed when one
  * is given. Null if no number is set.
  */
 export function whatsappHref(message?: string): string | null {
-  const number = site.contact.whatsappNumber;
-  if (!isSupplied(number)) return null;
-  return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+  if (!phoneDigits) return null;
+  return `https://wa.me/${phoneDigits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 
 /** Social links that have been set, in display order. */
@@ -145,12 +167,13 @@ export function socialLinks(): { network: "youtube" | "instagram"; url: string }
     .filter((s) => isSupplied(s.url));
 }
 
-const MARKER = /^\[(DRAFT|CONFIRM)\]\s*/;
+const MARKER = /^\[(DRAFT|CONFIRM|CONFIRM WITH CLINIC)\]\s*/;
 
 /**
  * Review markers at the start of a string, in either order:
  *   [DRAFT]    wording waiting for the doctor's approval.
  *   [CONFIRM]  a fact the clinic has not confirmed.
+ *   [CONFIRM WITH CLINIC]  the same, for a test or piece of equipment the clinic may not offer.
  * Both render as plain text; review mode outlines them. A bare "[CONFIRM]" means the value is not
  * supplied yet, so there is nothing to show outside review mode.
  */
@@ -158,7 +181,7 @@ function parse(value: string): { text: string; pending: boolean } {
   let rest = value;
   let pending = false;
   for (let m = MARKER.exec(rest); m; m = MARKER.exec(rest)) {
-    if (m[1] === "CONFIRM") pending = true;
+    if (m[1] !== "DRAFT") pending = true;
     rest = rest.slice(m[0].length);
   }
   return { text: rest, pending };
@@ -177,6 +200,12 @@ export function text(copy: string | readonly string[]): string {
 export function confirm(copy: string | readonly string[]): { text: string; pending: boolean } {
   const sentences = typeof copy === "string" ? [copy] : copy;
   return { text: text(sentences), pending: sentences.some((s) => parse(s).pending) };
+}
+
+/** True while any sentence is still marked [DRAFT]. */
+export function isDraft(copy: string | readonly string[]): boolean {
+  const sentences = typeof copy === "string" ? [copy] : copy;
+  return sentences.some((s) => /^(\[[A-Z ]+\]\s*)*\[DRAFT\]/.test(s));
 }
 
 /** Fills {placeholders} in a piece of copy. */

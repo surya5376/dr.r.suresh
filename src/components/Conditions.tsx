@@ -7,7 +7,7 @@ import { conditions, text } from "@/lib/content";
 type Condition = (typeof conditions.items)[number];
 
 /** The Questions section reads ?reason=<id> to pre-select why the patient is writing. */
-const askHref = (id?: string) => (id ? `/?reason=${id}#questions` : "/#questions");
+const askHref = (id?: string) => (id ? `/services?reason=${id}#questions` : "/services#questions");
 
 const linkClass =
   "inline-flex items-center gap-1 self-start font-medium text-teal underline decoration-1 underline-offset-4 hover:decoration-2";

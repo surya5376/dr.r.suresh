@@ -60,7 +60,9 @@ export function Visit() {
   if (!Object.values(visible).some(Boolean)) return null;
 
   return (
-    <Section divider id="visit" aria-labelledby="visit-title">
+    // No fade-in: a section waiting to fade in stays invisible until the page's scripts load, which on a
+    // slow phone connection hid the map.
+    <Section divider reveal={false} id="map" aria-labelledby="visit-title">
       <Container>
         {/*
           Phones: details, map, then directions, in reading order.
@@ -148,11 +150,11 @@ export function Visit() {
             {visible.contact && (
               <Pending pending={contactPending}>
                 <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                  <Button variant="secondary" size="lg" href={callHref ?? "/#visit"} className="w-full sm:w-auto">
+                  <Button variant="secondary" size="lg" href={callHref ?? "/#map"} className="w-full sm:w-auto">
                     <PhoneIcon className="size-2.5" />
                     {fill(visit.contact.call, { phone: phoneDisplay })}
                   </Button>
-                  <Button variant="outline" size="lg" href={whatsappLink ?? "/#visit"} className="w-full sm:w-auto">
+                  <Button variant="outline" size="lg" href={whatsappLink ?? "/#map"} className="w-full sm:w-auto">
                     <WhatsAppIcon className="size-2.5" />
                     {visit.contact.whatsapp}
                   </Button>
@@ -164,7 +166,13 @@ export function Visit() {
           {visible.map && (
             <div className="col-span-full lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-start">
               <Pending pending={addressPending}>
-                <MapEmbed src={mapSrc} title={visit.map.title} note={visit.map.note} loadLabel={visit.map.load} />
+                <MapEmbed
+                  src={mapSrc}
+                  title={visit.map.title}
+                  openHref={directionsHref}
+                  openLabel={visit.map.open}
+                  newTab={visit.directions.newTab}
+                />
               </Pending>
             </div>
           )}

@@ -1,7 +1,7 @@
 {
   "_comment": "Set 'endpoint' to the form service URL (for example a Formspree or Web3Forms address, or the clinic's own). Submissions are sent as JSON. While it is [FORM_ENDPOINT], the form validates but sends nothing: developers see a note, patients are asked to call or WhatsApp instead. Nothing typed into the form is stored in the browser.",
   "heading": "Book a consultation",
-  "intro": "[DRAFT] Share a few details and the clinic will confirm a time by phone or WhatsApp.",
+  "intro": "[DRAFT] Fill in a few details. The clinic will call or WhatsApp you to confirm a time.",
   "whatsapp": {
     "label": "Book on WhatsApp",
     "message": "Hello, I'd like to book a consultation with Dr. Suresh."
@@ -28,7 +28,7 @@
       "nameRequired": "Please enter your name.",
       "phoneRequired": "Please enter your phone number.",
       "phoneInvalid": "Please enter a 10-digit mobile number.",
-      "ageInvalid": "Please enter age in years, as a number.",
+      "ageInvalid": "Please enter your age in years, as a number.",
       "dayPast": "Please choose today or a later date.",
       "messageTooLong": "Please keep the message to 500 characters.",
       "consentRequired": "Please tick the box so the clinic can contact you.",
@@ -40,11 +40,11 @@
   },
   "success": {
     "title": "Thank you.",
-    "body": "[DRAFT] The clinic will contact you shortly. If your problem is urgent, please call now.",
+    "body": "[DRAFT] The clinic will contact you soon to confirm a time. If your problem is urgent, please call the clinic now.",
     "call": "Call the clinic"
   },
   "privacy": {
-    "text": "[DRAFT] Your details are used only to arrange your appointment. {link}.",
+    "text": "[DRAFT] The clinic uses your details only to arrange your appointment. {link}.",
     "link": "Read the privacy notice",
     "href": "/privacy"
   },

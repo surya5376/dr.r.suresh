@@ -1,4 +1,5 @@
-// Lists every [DRAFT] sentence and [CONFIRM] fact in /content and writes them into CLIENT_TODO.md.
+// Lists every [DRAFT] sentence and [CONFIRM] or [CONFIRM WITH CLINIC] fact in /content, including
+// /content/blog, and writes them into CLIENT_TODO.md.
 //   npm run drafts         update CLIENT_TODO.md
 //   npm run drafts:check   fail if any remain (run before launch)
 
@@ -11,14 +12,14 @@ const todoPath = join(root, "CLIENT_TODO.md");
 const START = "<!-- drafts:start -->";
 const END = "<!-- drafts:end -->";
 // Markers sit at the start of a string, in either order: "[DRAFT] [CONFIRM] Text".
-const MARKER = /^\[(DRAFT|CONFIRM)\]\s*/;
+const MARKER = /^\[(DRAFT|CONFIRM|CONFIRM WITH CLINIC)\]\s*/;
 
 function collect(value, path, out) {
   if (typeof value === "string") {
     const kinds = new Set();
     let rest = value;
     for (let m = MARKER.exec(rest); m; m = MARKER.exec(rest)) {
-      kinds.add(m[1].toLowerCase());
+      kinds.add(m[1] === "DRAFT" ? "draft" : "confirm");
       rest = rest.slice(m[0].length);
     }
     for (const kind of kinds) out.push({ kind, path, text: rest });
@@ -35,7 +36,10 @@ function collect(value, path, out) {
 // Show sentences as the doctor will read them, with the {doctor} token filled in.
 const doctorName = JSON.parse(readFileSync(join(contentDir, "site.json"), "utf8")).doctor.displayName;
 
-const files = readdirSync(contentDir).filter((f) => f.endsWith(".json")).sort();
+const files = readdirSync(contentDir, { recursive: true })
+  .map((f) => String(f).replaceAll("\\", "/"))
+  .filter((f) => f.endsWith(".json"))
+  .sort();
 const found = files.flatMap((file) => {
   const out = [];
   collect(JSON.parse(readFileSync(join(contentDir, file), "utf8")), "", out);

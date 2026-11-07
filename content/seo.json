@@ -1,8 +1,38 @@
 {
-  "_comment": "Search and sharing text. Keep the title under 60 characters and the description between 150 and 160, with no superlatives. The share image is built from the doctor's photo in site.json; until there is one, it uses a plain teal design.",
+  "_comment": "Search and sharing text. Keep the title under 60 characters and the description between 150 and 160, with no superlatives. Inner page titles get '· clinic name' added. The share image is always the plain teal clinic card, without the doctor's photo.",
   "home": {
     "title": "{doctor} | Pulmonologist in Hanamkonda, Warangal",
     "description": "[DRAFT] {doctor}, MD (Pulmonary Medicine), treats asthma, COPD, allergy, chronic cough, tuberculosis and sleep apnoea at a clinic in Hanamkonda, Warangal."
+  },
+  "services": {
+    "title": "Services",
+    "description": "[DRAFT] Consultations, follow-up care, allergy assessment, asthma and COPD management, sleep-related breathing review and TB follow-up in Hanamkonda, Warangal."
+  },
+  "whyUs": {
+    "title": "Why us",
+    "description": "[DRAFT] The mission and vision of Shri Shri Pulmocare & Allergy Clinic in Hanamkonda, and how consultations, explanations, follow-up and tests are approached."
+  },
+  "gallery": {
+    "title": "Gallery",
+    "description": "[DRAFT] Photographs of Shri Shri Pulmocare & Allergy Clinic in Hanamkonda, Warangal, so that you know what to expect when you arrive for your first appointment."
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "[DRAFT] Plain-language articles on asthma, COPD, allergy, chronic cough and sleep-related breathing problems from Shri Shri Pulmocare & Allergy Clinic in Hanamkonda."
+  },
+  "about": {
+    "title": "About {doctor}",
+    "description": "[DRAFT] About {doctor}, MBBS, MD (Pulmonary Medicine): qualifications and approach to asthma, COPD, allergy and sleep-related breathing care in Hanamkonda."
+  },
+  "book": {
+    "title": "Book a visit",
+    "description": "[DRAFT] Request an appointment with {doctor} at Shri Shri Pulmocare & Allergy Clinic, Hanamkonda, using the form, WhatsApp or a phone call to the clinic."
+  },
+  "privacy": {
+    "description": "How Shri Shri Pulmocare & Allergy Clinic uses the details you share through this website. This notice is being prepared and will be published before launch."
+  },
+  "terms": {
+    "description": "The terms for using the website of Shri Shri Pulmocare & Allergy Clinic, Hanamkonda. These terms are being prepared and will be published before launch."
   },
   "shareImage": {
     "alt": "Shri Shri Pulmocare & Allergy Clinic: {doctor}, MD (Pulmonary Medicine), Hanamkonda, Warangal",

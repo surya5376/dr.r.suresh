@@ -139,7 +139,7 @@ export function BookingForm({ form, reasons, success, devNote, endpoint, callHre
   if (status === "sent") {
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="focus:outline-none">
-        <h3 className="text-h3 font-medium">{success.title}</h3>
+        <h2 className="text-h3 font-medium">{success.title}</h2>
         <p className="mt-2">{success.body}</p>
         <Button variant="secondary" size="lg" href={callHref} className="mt-4 w-full sm:w-auto">
           <PhoneIcon className="size-2.5" />
@@ -192,9 +192,9 @@ export function BookingForm({ form, reasons, success, devNote, endpoint, callHre
       aria-labelledby={`${uid}-title`}
       className="relative space-y-3"
     >
-      <h3 id={`${uid}-title`} className="text-[1.375rem] leading-tight font-medium">
+      <h2 id={`${uid}-title`} className="text-[1.375rem] leading-tight font-medium">
         {form.title}
-      </h3>
+      </h2>
 
       {!endpoint && devNote && <p className={`${pendingOutline} text-small text-ink/80`}>{devNote}</p>}
 
@@ -205,9 +205,9 @@ export function BookingForm({ form, reasons, success, devNote, endpoint, callHre
           aria-labelledby={`${uid}-summary`}
           className="rounded-lg border-2 border-clay-deep p-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-teal"
         >
-          <h4 id={`${uid}-summary`} className="font-sans font-medium">
+          <h3 id={`${uid}-summary`} className="font-sans font-medium">
             {form.errors.summaryTitle}
-          </h4>
+          </h3>
           <ul className="mt-1 space-y-0.5">
             {errorList.map(([name, message]) => (
               <li key={name}>
@@ -360,23 +360,26 @@ export function BookingForm({ form, reasons, success, devNote, endpoint, callHre
 
       <div>
         <div className="flex items-start gap-2">
-          <input
-            id={id("consent")}
-            suppressHydrationWarning
-            name="consent"
-            type="checkbox"
-            required
-            checked={values.consent}
-            onChange={(e) => update("consent", e.target.checked)}
-            onBlur={() => blur("consent")}
-            aria-invalid={invalid("consent")}
-            aria-describedby={`${errorId("consent")} ${privacyNoteId}`}
-            className="mt-0.5 size-3 shrink-0 accent-teal"
-          />
+          {/* A 44px tap target around the 24px box; the negative margins keep it in line with the text. */}
+          <label className="-mx-[10px] -my-1 flex size-[44px] shrink-0 items-center justify-center">
+            <input
+              id={id("consent")}
+              suppressHydrationWarning
+              name="consent"
+              type="checkbox"
+              required
+              checked={values.consent}
+              onChange={(e) => update("consent", e.target.checked)}
+              onBlur={() => blur("consent")}
+              aria-invalid={invalid("consent")}
+              aria-describedby={`${errorId("consent")} ${privacyNoteId}`}
+              className="size-3 accent-teal"
+            />
+          </label>
           {/* The link sits beside the label, not inside it, so the checkbox's name is just the agreement. */}
           <p>
             <label htmlFor={id("consent")}>{form.fields.consent.label}</label>{" "}
-            <a href={`#${privacyNoteId}`} className="text-teal underline underline-offset-4">
+            <a href={`#${privacyNoteId}`} className="relative text-teal underline underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']">
               {form.fields.consent.privacyLink}
             </a>
           </p>

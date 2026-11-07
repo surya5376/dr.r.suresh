@@ -1,0 +1,24 @@
+{
+  "_comment": "Mission and vision come from content/home.json, so the two pages always match. Points are facts about how the clinic works: no superlatives, comparisons, patient counts or outcomes. All are suggestions until the doctor approves them.",
+  "heading": "Why us",
+  "intro": "[DRAFT] What the clinic is working towards, and what you can expect when you visit.",
+  "pointsTitle": "Why patients come here",
+  "points": [
+    {
+      "title": "[DRAFT] Time to explain",
+      "text": ["[DRAFT] You see the doctor in person, with time to talk through your symptoms and ask your questions."]
+    },
+    {
+      "title": "[DRAFT] Explanations in plain words",
+      "text": ["[DRAFT] The doctor tells you what he thinks is happening and what each part of your plan is for, in words you can follow."]
+    },
+    {
+      "title": "[DRAFT] Follow-up on WhatsApp",
+      "text": ["[DRAFT] You can ask questions and arrange follow-ups on WhatsApp, so you know how to reach the clinic after your visit."]
+    },
+    {
+      "title": "[DRAFT] Tests only when they change treatment",
+      "text": ["[DRAFT] The doctor suggests a test only when its result could change your treatment, and tells you why first."]
+    }
+  ]
+}

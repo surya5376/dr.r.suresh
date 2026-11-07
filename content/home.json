@@ -1,0 +1,47 @@
+{
+  "_comment": "Words for the home page sections. Mission and vision are also used on /why-us: 'summary' shows on both, 'full' only on /why-us. The years band reads its value from site.json → doctor.yearsInPractice and stays hidden until the [CONFIRM] marker is removed there. Keep it a plain fact: no patient counts, success rates or outcomes.",
+  "yearsBand": {
+    "label": "{years} years in practice",
+    "pendingNote": "Awaiting confirmation from the clinic"
+  },
+  "mission": {
+    "heading": "Our mission",
+    "summary": [
+      "[DRAFT] To help you understand your breathing or allergy problem, and leave with a clear plan you can follow at home.",
+      "[DRAFT] We listen, examine you and explain what we find in plain words."
+    ],
+    "full": [
+      "[DRAFT] By the end of each visit, you should know what the problem is, how to take your treatment and when to come back.",
+      "[DRAFT] We suggest a test only when its result could change your treatment, and we tell you why first."
+    ]
+  },
+  "vision": {
+    "heading": "Our vision",
+    "summary": [
+      "[DRAFT] Chest and allergy care close to home for families in Hanamkonda and Warangal.",
+      "[DRAFT] Care that you can understand, ask questions about and keep up with between visits."
+    ],
+    "full": [
+      "[DRAFT] We want a cough that does not settle, wheezing or loud snoring to be checked early, rather than put up with for months.",
+      "[DRAFT] For long-term conditions such as asthma and COPD, we want regular reviews to be easy to keep, so your treatment can be checked and changed when needed."
+    ]
+  },
+  "aboutTeaser": {
+    "heading": "Read about the doctor",
+    "intro": "[DRAFT] Find out about {doctor}'s training and what happens when you see him.",
+    "button": "Read about {doctor}",
+    "href": "/about"
+  },
+  "clinicPhotos": {
+    "_note": "Shows only when at least 3 gallery slots in content/gallery.json have a photo in public/gallery. Up to 6 are shown here.",
+    "heading": "A look inside our clinic",
+    "link": "See the gallery",
+    "href": "/gallery"
+  },
+  "whatsappBand": {
+    "heading": "Connect with us on WhatsApp",
+    "body": "[DRAFT] Send us a message to ask a question or to book a time to visit.",
+    "button": "Message us on WhatsApp",
+    "message": "Hello, I would like to contact the clinic of {doctor}."
+  }
+}

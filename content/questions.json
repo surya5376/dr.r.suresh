@@ -3,7 +3,7 @@
   "_note": "Question 2 says 'more than three weeks'; the Conditions section and the type sample say 'two weeks or more' (India's TB testing guidance). The doctor should choose one.",
   "heading": "Common questions",
   "contact": {
-    "line": "[DRAFT] Not finding your answer? {call} or {message}.",
+    "line": "[DRAFT] Have another question? {call} or {message}.",
     "call": "Call",
     "message": "message us",
     "whatsappMessage": "Hello, I have a question for the clinic:"
@@ -19,9 +19,9 @@
       "reasons": []
     },
     {
-      "question": "[DRAFT] [CONFIRM] When should I see a lung specialist for a long-lasting cough?",
+      "question": "[DRAFT] [CONFIRM] When should I get a cough checked?",
       "answer": [
-        "[DRAFT] [CONFIRM] A cough lasting more than three weeks is worth checking, especially with breathlessness, blood in sputum, weight loss or fever.",
+        "[DRAFT] [CONFIRM] A cough that lasts more than three weeks is worth checking, especially if you also have breathlessness, weight loss, fever or blood in your sputum (the mucus you cough up).",
         "[DRAFT] [CONFIRM] It helps to note when the cough started and what makes it better or worse."
       ],
       "reasons": ["cough", "tb"]
@@ -29,17 +29,18 @@
     {
       "question": "[DRAFT] [CONFIRM] Is sleep apnoea treatable?",
       "answer": [
-        "[DRAFT] [CONFIRM] Yes.",
-        "[DRAFT] [CONFIRM] Many people improve with lifestyle changes, a sleep assessment and, where needed, a breathing device.",
-        "[DRAFT] [CONFIRM] The right option depends on the assessment."
+        "[DRAFT] [CONFIRM] Yes, there are treatments.",
+        "[DRAFT] [CONFIRM] After a sleep assessment, options may include lifestyle changes and, where needed, a breathing device you wear at night.",
+        "[DRAFT] [CONFIRM] The right option depends on what the assessment shows."
       ],
       "reasons": ["sleep"]
     },
     {
-      "question": "[DRAFT] [CONFIRM] What is the difference between asthma and COPD?",
+      "question": "[DRAFT] [CONFIRM] How are asthma and COPD different?",
       "answer": [
-        "[DRAFT] [CONFIRM] Asthma often starts early in life and symptoms can vary a lot.",
-        "[DRAFT] [CONFIRM] COPD usually develops over years, often in people who smoke or have been exposed to smoke or dust, and is more persistent."
+        "[DRAFT] [CONFIRM] Asthma often starts early in life, and symptoms can change a lot from day to day.",
+        "[DRAFT] [CONFIRM] COPD usually develops over many years, often in people who smoke or who have breathed in smoke or dust.",
+        "[DRAFT] [CONFIRM] Its symptoms tend to stay, rather than come and go."
       ],
       "reasons": ["asthma", "copd"]
     },
@@ -47,15 +48,15 @@
       "question": "[DRAFT] [CONFIRM] Can I message the clinic on WhatsApp?",
       "answer": [
         "[DRAFT] [CONFIRM] You can use WhatsApp to ask questions or arrange a follow-up.",
-        "[DRAFT] [CONFIRM] For urgent problems, call directly."
+        "[DRAFT] [CONFIRM] For anything urgent, please call instead."
       ],
       "reasons": []
     },
     {
       "question": "[DRAFT] [CONFIRM] What should I do in a breathing emergency?",
       "answer": [
-        "[DRAFT] [CONFIRM] If you are struggling badly to breathe, have blue lips, or feel confused, call 108 or go to the nearest hospital straight away.",
-        "[DRAFT] [CONFIRM] Don't wait for a clinic appointment."
+        "[DRAFT] [CONFIRM] If you are struggling badly to breathe, have blue lips, or feel confused, call 112 or 108 (ambulance), or go to the nearest hospital straight away.",
+        "[DRAFT] [CONFIRM] A clinic appointment is not the place to deal with an emergency."
       ],
       "reasons": []
     }

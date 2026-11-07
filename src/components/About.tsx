@@ -1,4 +1,5 @@
 import { Container, Grid } from "@/components/Container";
+import { DoctorPortrait } from "@/components/DoctorPortrait";
 import { Section } from "@/components/Section";
 import { about, confirm, site, text } from "@/lib/content";
 import { reviewMode, reviewOutline } from "@/lib/review";
@@ -46,47 +47,54 @@ function qualificationRows(): Pair[][] {
 
 export function About() {
   return (
-    <Section divider id="about" aria-labelledby="about-title">
+    <Section reveal={false} id="about" aria-labelledby="about-title">
       <Container>
         {/*
-          Phones: heading, bio, qualifications, then the pull line, in reading order (set by `order`).
-          Desktop: heading and qualifications in columns 1–5; bio and pull line together in 7–12, so
-          each column flows on its own and neither waits for the other.
+          Phones: heading, portrait, bio, qualifications, then the pull line, in reading order (set by `order`).
+          Desktop: the heading across the top, then portrait and qualifications in columns 1–5 and bio
+          and pull line in 7–12. The two wrappers step aside on phones (display: contents) so their
+          children can be ordered together.
         */}
-        <Grid className="gap-y-5 lg:grid-rows-[auto_1fr] lg:gap-y-0">
-          <div className="order-1 col-span-full lg:order-none lg:col-span-5 lg:row-start-1">
+        <Grid className="gap-y-5 lg:gap-y-6">
+          <div className="order-1 col-span-full lg:order-none lg:col-span-9">
             <p className="text-[0.8125rem] leading-tight font-medium tracking-[0.14em] text-teal uppercase">
               {about.label}
             </p>
-            <h2 id="about-title" className="mt-2 text-h2 font-medium">
+            <h1 id="about-title" className="mt-2 text-h1">
               {text(about.heading)}
-            </h2>
+            </h1>
           </div>
 
-          {/* On phones this wrapper steps aside (display: contents) so its two children can be ordered around the qualifications. */}
-          <div className="contents lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-6">
-            <div className="order-2 col-span-full max-w-measure space-y-3 lg:order-none">
+          <div className="contents lg:col-span-5 lg:block">
+            {/* Capped on tablets so the card does not fill the screen. */}
+            <div className="order-2 col-span-full md:max-w-[26rem] lg:order-none lg:max-w-none">
+              <DoctorPortrait preload />
+            </div>
+
+            <div className="order-4 col-span-full lg:order-none lg:mt-6">
+              <h2 id="qualifications-title" className="font-sans text-[0.8125rem] leading-tight font-medium tracking-[0.14em] text-teal uppercase">
+                {about.qualifications.title}
+              </h2>
+              <ul aria-labelledby="qualifications-title" className="mt-2 border-b border-ink/15">
+                {qualificationRows().map((pairs) => (
+                  <li key={pairs[0].text}>
+                    <QualificationRow pairs={pairs} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="contents lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:gap-6">
+            <div className="order-3 col-span-full max-w-measure space-y-3 lg:order-none">
               {about.bio.map((paragraph, i) => (
                 <p key={i}>{text(paragraph)}</p>
               ))}
             </div>
 
-            <p className="order-4 col-span-full max-w-measure border-l-2 border-sage pl-3 font-serif text-h3 text-teal italic lg:order-none">
+            <p className="order-5 col-span-full max-w-measure border-l-2 border-sage pl-3 font-serif text-h3 text-teal italic lg:order-none">
               {text(about.pullLine)}
             </p>
-          </div>
-
-          <div className="order-3 col-span-full lg:order-none lg:col-span-5 lg:row-start-2 lg:mt-6 lg:self-start">
-            <h3 id="qualifications-title" className="font-sans text-[0.8125rem] leading-tight font-medium tracking-[0.14em] text-teal uppercase">
-              {about.qualifications.title}
-            </h3>
-            <ul aria-labelledby="qualifications-title" className="mt-2 border-b border-ink/15">
-              {qualificationRows().map((pairs) => (
-                <li key={pairs[0].text}>
-                  <QualificationRow pairs={pairs} />
-                </li>
-              ))}
-            </ul>
           </div>
         </Grid>
       </Container>

@@ -1,7 +1,9 @@
 {
   "clinicName": "Shri Shri Pulmocare & Allergy Clinic",
+  "_photoFlagNote": "Leave false until the doctor and a compliance adviser have confirmed the photo against the NMC ethical advertising guidelines (see CLIENT_TODO.md). While false, the hero and /about show the placeholder. The photo appears only on the hero and /about: never in Mission, Vision, Why us, the footer, the gallery, the share image or structured data.",
+  "DOCTOR_PHOTO_ENABLED": true,
   "_urlNote": "The live address of the website, with no trailing slash, e.g. https://www.example.in. Used for the sitemap, canonical links, share images and structured data. A SITE_URL environment variable overrides it (handy for staging).",
-  "url": "[SITE_URL]",
+  "url": "https://drrsuresh.vercel.app",
   "description": [
     "[DRAFT] Chest and allergy clinic of {doctor}, MD (Pulmonary Medicine), in Hanamkonda, Warangal.",
     "[DRAFT] Care for asthma, COPD, tuberculosis, allergy, snoring and sleep apnoea."
@@ -10,16 +12,22 @@
     "_displayNameNote": "Change the name here and it updates everywhere: copy elsewhere uses {doctor}. Short references such as \"Dr. Suresh\" are written out where they appear.",
     "displayName": "Dr. R. Suresh",
     "qualifications": "MBBS, MD (Pulmonary Medicine)",
-    "yearsInPractice": "[YEARS]",
-    "_photoNote": "A path inside /public, e.g. /dr-suresh.jpg. JPEG or PNG. It is used on the page and in the share image.",
+    "_yearsNote": "Shown as '13+ years in practice' on the home page, as a plain fact. Stays off the live site until the [CONFIRM] marker is removed.",
+    "yearsInPractice": "13+",
+    "_photoNote": "A path inside /public, e.g. /dr-suresh.jpg. JPEG or PNG. Used only while DOCTOR_PHOTO_ENABLED is true.",
     "photo": "/dr-suresh.jpg"
   },
   "contact": {
-    "_contactNote": "One number for calls and WhatsApp. phoneDisplay is what people read, phoneTel feeds tel: links, whatsappNumber feeds wa.me links (digits only, with the 91 country code).",
-    "phoneDisplay": "+91 99630 60098",
-    "phoneTel": "+919963060098",
-    "whatsappNumber": "919963060098"
+    "_contactNote": "One number for calls and WhatsApp, stored once, with the +91 country code. The tel: and wa.me links are built from it.",
+    "phone": "+91 99630 60098"
   },
+  "_navigationNote": "The header menu and the mobile sheet, in this order.",
+  "navigation": [
+    { "label": "Home", "href": "/" },
+    { "label": "Gallery", "href": "/gallery" },
+    { "label": "Why us", "href": "/why-us" },
+    { "label": "Services", "href": "/services" }
+  ],
   "social": {
     "_socialNote": "Only the platforms the clinic uses. Leave a value empty to hide its link.",
     "youtube": "https://www.youtube.com/@sureshraparthy1",

@@ -1,0 +1,30 @@
+{
+  "_comment": "A sample so the post layout can be reviewed; it is not meant to go live. The file name is the web address (/blog/sample-post). Date is YYYY-MM-DD. Body entries are paragraphs (a list of sentences) or { \"heading\": \"...\" }. No testimonials, identifiable patients, before-and-after images, guarantees or promised outcomes.",
+  "published": false,
+  "title": "[DRAFT] What to bring to your first visit",
+  "date": "2026-11-07",
+  "excerpt": "[DRAFT] A short checklist to help the doctor understand your history at your first visit.",
+  "description": "[DRAFT] Sample article: what to bring to your first visit at the chest clinic, including medicines, inhalers, earlier reports and notes on how your symptoms began.",
+  "body": [
+    [
+      "[DRAFT] Your first visit goes more smoothly when the doctor can see what you have already tried.",
+      "[DRAFT] A few things from home can help."
+    ],
+    { "heading": "[DRAFT] Medicines and inhalers" },
+    [
+      "[DRAFT] Bring all the medicines you take now, or their strips and bottles.",
+      "[DRAFT] Bring any inhalers and spacers too, so the doctor can check how you use them.",
+      "[DRAFT] A spacer is the tube that fits onto an inhaler."
+    ],
+    { "heading": "[DRAFT] Earlier reports" },
+    [
+      "[DRAFT] Old X-rays and CT scans (detailed scans of your chest), with their reports, show how things have changed.",
+      "[DRAFT] Bring earlier prescriptions and hospital discharge summaries too."
+    ],
+    { "heading": "[DRAFT] Notes on your symptoms" },
+    [
+      "[DRAFT] Write down when your symptoms began and what makes them better or worse.",
+      "[DRAFT] If someone has noticed your snoring or pauses in your breathing, ask them what they saw."
+    ]
+  ]
+}

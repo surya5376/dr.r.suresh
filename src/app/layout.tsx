@@ -43,8 +43,8 @@ function barActions(): BarAction[] {
   const whatsapp = whatsappHref(footer.actionBar.whatsappMessage);
   const route = directions();
   const actions: BarAction[] = [
-    { key: "call", label: footer.actionBar.call, href: call ?? "/#visit", pending: call === null },
-    { key: "whatsapp", label: footer.actionBar.whatsapp, href: whatsapp ?? "/#book", pending: whatsapp === null },
+    { key: "call", label: footer.actionBar.call, href: call ?? "/#map", pending: call === null },
+    { key: "whatsapp", label: footer.actionBar.whatsapp, href: whatsapp ?? "/book", pending: whatsapp === null },
     // Directions always has a link; until the address is confirmed it only gets the review outline.
     { key: "directions", label: footer.actionBar.directions, href: route.href, pending: route.pending, newTab: footer.newTab },
   ];
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {header.skipLink}
         </a>
-        <Header content={header} callHref={phoneHref()} />
+        <Header content={header} items={site.navigation} callHref={phoneHref()} />
         {children}
         <Footer />
         <MobileActionBar label={footer.actionBar.label} actions={barActions()} />
