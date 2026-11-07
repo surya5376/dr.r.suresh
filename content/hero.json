@@ -23,7 +23,7 @@
     "call": "Call the clinic",
     "whatsappMessage": "Hello, I would like to book a consultation with {doctor}.\nName:\nPreferred day:"
   },
-  "reassurance": "[DRAFT] You see the doctor in person. You can arrange follow-ups on WhatsApp.",
+  "reassurance": "[DRAFT] You see the doctor in person. You can arrange follow-up's on WhatsApp.",
   "portrait": {
     "alt": "{doctor}, pulmonologist",
     "_captionNote": "Shown under the photo: the name, then the designation followed by the qualifications from site.json.",
