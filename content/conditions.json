@@ -1,93 +1,224 @@
 {
-  "_comment": "Each condition's id is what the Common questions section on /services receives as ?reason=<id>, so keep ids short and stable. Sentences and signs stay [DRAFT] until the doctor approves them. No brand names, and never 'cure' or 'permanent'.",
+  "_comment": "Each condition's id is what the Common questions section on /services receives as ?reason=<id>, so keep ids short and stable. Sentences and signs stay [DRAFT] until the doctor approves them. No brand names, and never 'cure' or 'permanent'. \"image\" (optional) shows an infographic at the top of the card: the file lives in public/services. An image with \"hold\" stays off the live site (review mode shows the reason instead); its file waits in assets/services-held and moves to public/services once replaced or approved. \"groups\" sets the headings and the order of the cards on /services; every id in \"items\" belongs to exactly one group. \"items\" is kept in the same order, because the booking form and footer list it as written.",
   "heading": "Conditions we treat",
-  "intro": "[DRAFT] Lung and breathing problems often overlap. If you are not sure which one you have, tell the doctor your symptoms at your visit.",
+  "intro": "[DRAFT] Not sure which one you have? Tell the doctor your symptoms at your visit.",
   "signsLabel": "Common signs",
   "askLabel": "Ask about this",
   "notSure": {
     "title": "Not sure which applies?",
-    "body": "[DRAFT] Send a short question about your symptoms. The clinic will help you decide where to start.",
+    "body": "[DRAFT] Send us your symptoms, and the clinic will help you decide where to start.",
     "link": "Ask a question"
   },
+  "groups": [
+    {
+      "id": "airways",
+      "heading": "[DRAFT] Breathing and airway conditions",
+      "items": [
+        "asthma",
+        "copd",
+        "allergy",
+        "cough",
+        "bronchiectasis",
+        "pneumonia",
+        "sleep"
+      ]
+    },
+    {
+      "id": "lung-lining",
+      "heading": "[DRAFT] Lung and chest-lining conditions",
+      "items": [
+        "ild",
+        "pleural-effusion",
+        "lung-cancer"
+      ]
+    },
+    {
+      "id": "follow-up",
+      "heading": "[DRAFT] Follow-up care",
+      "items": [
+        "tb"
+      ]
+    }
+  ],
   "items": [
     {
       "id": "asthma",
       "name": "Asthma",
       "explanation": [
-        "[DRAFT] In asthma, the airways (the tubes that carry air into your lungs) swell and narrow, so your chest can feel tight and your breathing wheezy.",
-        "[DRAFT] Symptoms often come and go. The right inhaler plan, and knowing your triggers, can help keep them under control."
+        "[DRAFT] The airways swell and narrow, so your chest feels tight and your breathing wheezy."
       ],
       "signs": [
         "[DRAFT] Night-time cough",
         "[DRAFT] Wheeze after exercise or cold air",
         "[DRAFT] Breathlessness with colds"
-      ]
+      ],
+      "image": {
+        "file": "asthma.webp",
+        "alt": "[DRAFT] Infographic on asthma: a normal airway beside an asthmatic airway, with triggers, symptoms and management."
+      }
     },
     {
       "id": "copd",
       "name": "COPD",
       "explanation": [
-        "[DRAFT] COPD (chronic obstructive pulmonary disease) is long-term damage to the airways, usually from smoking or from years of smoke from cooking fires.",
-        "[DRAFT] Breathing gets harder slowly, but treatment and breathing exercises can help you stay active."
+        "[DRAFT] Long-term damage to the airways, usually from smoking or smoke from cooking fires."
       ],
       "signs": [
-        "[DRAFT] Breathlessness when walking or climbing stairs",
-        "[DRAFT] A cough with phlegm (mucus) on more mornings than not",
-        "[DRAFT] Chest infections that take longer to clear"
-      ]
+        "[DRAFT] Breathlessness on stairs",
+        "[DRAFT] Morning cough with phlegm",
+        "[DRAFT] Chest infections that are slow to clear"
+      ],
+      "image": {
+        "file": "copd.webp",
+        "alt": "[DRAFT] Infographic on COPD: healthy and damaged air sacs, with causes, symptoms and management."
+      }
     },
     {
       "id": "allergy",
       "name": "Allergy and allergic cough",
       "explanation": [
-        "[DRAFT] An allergy is your body over-reacting to something harmless, such as dust mites, pollen or mould.",
-        "[DRAFT] In the nose and chest it can cause sneezing, a blocked nose and a dry cough that keeps coming back."
+        "[DRAFT] Your body over-reacts to dust, pollen or mould, causing sneezing and a dry cough."
       ],
       "signs": [
-        "[DRAFT] Sneezing or a runny nose in certain seasons or places",
-        "[DRAFT] A dry, tickly cough, often at night",
+        "[DRAFT] Sneezing or a runny nose in certain seasons",
+        "[DRAFT] A dry cough, often at night",
         "[DRAFT] Itchy eyes or throat"
-      ]
+      ],
+      "image": {
+        "file": "allergy.webp",
+        "alt": "[DRAFT] Infographic on allergy and allergic cough: common triggers, symptoms and management."
+      }
     },
     {
       "id": "cough",
       "name": "Chronic or persistent cough",
       "explanation": [
-        "[DRAFT] If your cough has lasted two weeks or more, have it checked properly rather than trying another cough syrup.",
-        "[DRAFT] Common causes include asthma, allergy, acid reflux (stomach acid rising into the throat) and infections such as tuberculosis (TB)."
+        "[DRAFT] A cough that lasts two weeks or more needs a proper check, not another cough syrup."
       ],
       "signs": [
-        "[DRAFT] A cough that has lasted two weeks or more",
+        "[DRAFT] A cough for two weeks or more",
         "[DRAFT] Coughing that disturbs your sleep",
-        "[DRAFT] A tickle or throat-clearing that keeps returning"
-      ]
+        "[DRAFT] Throat-clearing that keeps returning"
+      ],
+      "image": {
+        "file": "cough.webp",
+        "alt": "[DRAFT] Infographic on chronic cough: common causes, warning signs and when to seek care."
+      }
     },
     {
-      "id": "tb",
-      "name": "Tuberculosis follow-up",
+      "id": "bronchiectasis",
+      "name": "Bronchiectasis",
       "explanation": [
-        "[DRAFT] TB treatment lasts several months.",
-        "[DRAFT] Regular check-ups show whether the medicines are working and whether they are causing side effects.",
-        "[DRAFT] The clinic also sees people whose symptoms continue after treatment has finished."
+        "[DRAFT] Widened, damaged airways lead to mucus build-up and repeated chest infections."
       ],
       "signs": [
-        "[DRAFT] Cough or fever that returns during or after treatment",
-        "[DRAFT] Weight loss or poor appetite",
-        "[DRAFT] Side effects such as feeling sick, joint pain or yellow eyes"
-      ]
+        "[DRAFT] Persistent cough",
+        "[DRAFT] A lot of phlegm",
+        "[DRAFT] Repeated chest infections"
+      ],
+      "image": {
+        "file": "bronchiectasis.webp",
+        "alt": "[DRAFT] Infographic on bronchiectasis: a normal airway beside a widened airway with mucus, with symptoms, tests and treatment."
+      }
+    },
+    {
+      "id": "pneumonia",
+      "name": "Pneumonia",
+      "explanation": [
+        "[DRAFT] A lung infection caused by bacteria, viruses or fungi.",
+        "[DRAFT] Treatment depends on the cause."
+      ],
+      "signs": [
+        "[DRAFT] Fever",
+        "[DRAFT] Cough with phlegm",
+        "[DRAFT] Chest pain or breathlessness"
+      ],
+      "image": {
+        "file": "pneumonia.webp",
+        "alt": "[DRAFT] Infographic comparing bacterial, viral and fungal pneumonia: causes, symptoms and treatment."
+      }
     },
     {
       "id": "sleep",
       "name": "Sleep-related breathing: snoring and sleep apnoea",
       "explanation": [
-        "[DRAFT] In sleep apnoea, the throat narrows or closes during sleep, so breathing stops and starts through the night.",
-        "[DRAFT] It can leave you tired during the day, and it is linked to high blood pressure."
+        "[DRAFT] The throat narrows during sleep, so breathing stops and starts through the night."
       ],
       "signs": [
-        "[DRAFT] Loud snoring, with pauses that others notice",
-        "[DRAFT] Waking unrefreshed or with a headache",
-        "[DRAFT] Sleepiness during the day, even while driving"
-      ]
+        "[DRAFT] Loud snoring with pauses",
+        "[DRAFT] Waking unrefreshed",
+        "[DRAFT] Sleepiness during the day"
+      ],
+      "image": {
+        "file": "sleep.webp",
+        "alt": "[DRAFT] Infographic on snoring and sleep apnoea: an open airway beside a blocked airway, with signs, risk factors and management."
+      }
+    },
+    {
+      "id": "ild",
+      "name": "Interstitial lung disease",
+      "explanation": [
+        "[DRAFT] The lung tissue becomes inflamed and scarred, which makes breathing harder."
+      ],
+      "signs": [
+        "[DRAFT] Dry cough",
+        "[DRAFT] Breathlessness that slowly gets worse",
+        "[DRAFT] Tiredness"
+      ],
+      "image": {
+        "file": "ild.webp",
+        "alt": "[DRAFT] Infographic on interstitial lung disease: a healthy lung beside a scarred lung, with symptoms, causes, tests and treatment."
+      }
+    },
+    {
+      "id": "pleural-effusion",
+      "name": "Pleural effusion",
+      "explanation": [
+        "[DRAFT] Fluid builds up between the lung and the chest wall."
+      ],
+      "signs": [
+        "[DRAFT] Breathlessness",
+        "[DRAFT] Chest pain",
+        "[DRAFT] Cough or fever"
+      ],
+      "image": {
+        "file": "pleural-effusion.webp",
+        "alt": "[DRAFT] Infographic on pleural effusion: fluid between the lung and the chest wall, with causes, symptoms, tests and treatment."
+      }
+    },
+    {
+      "id": "lung-cancer",
+      "name": "Lung cancer",
+      "explanation": [
+        "[DRAFT] Abnormal cells grow out of control in the lung.",
+        "[DRAFT] Treatment depends on the type and stage."
+      ],
+      "signs": [
+        "[DRAFT] A cough that does not go away",
+        "[DRAFT] Coughing up blood",
+        "[DRAFT] Unexplained weight loss"
+      ],
+      "image": {
+        "file": "lung-cancer.webp",
+        "alt": "[DRAFT] Infographic on lung cancer: causes, types and ways to reduce risk."
+      }
+    },
+    {
+      "id": "tb",
+      "name": "Tuberculosis follow-up",
+      "explanation": [
+        "[DRAFT] Check-ups during and after TB treatment, to follow progress and side effects."
+      ],
+      "signs": [
+        "[DRAFT] Cough or fever that returns",
+        "[DRAFT] Weight loss or poor appetite",
+        "[DRAFT] Side effects of the medicines"
+      ],
+      "image": {
+        "file": "tb.webp",
+        "alt": "[DRAFT] Infographic on TB follow-up: why it matters, what it includes and tips during treatment.",
+        "hold": "Image held: its text promises results (“Follow-Up: Key to a Complete Cure”, “ensures the infection is fully cleared, prevents relapse”, “Prevents the infection from coming back”, “the best way to cure TB”). Supply a version without these lines."
+      }
     }
   ]
 }

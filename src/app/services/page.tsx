@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { Questions } from "@/components/Questions";
 import { Section } from "@/components/Section";
 import { ServiceList } from "@/components/ServiceList";
+import { TestsList } from "@/components/TestsList";
 import { VisitProcess } from "@/components/VisitProcess";
 import { seo, services, text } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -20,6 +21,7 @@ export default function ServicesPage() {
       <PageIntro title={services.heading} intro={text(services.intro)} />
       <ServiceList />
       <Conditions />
+      <TestsList />
       <VisitProcess />
       <Questions />
       <Section divider aria-labelledby="services-book-title">

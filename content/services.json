@@ -1,28 +1,28 @@
 {
   "_comment": "The services list on /services. 'text' describes the service. 'test' names a test or piece of equipment: while it is marked [CONFIRM WITH CLINIC] it stays off the live site and is outlined in review mode, because the clinic has not said what it offers. Remove the marker only once the clinic confirms it. No equipment brands, no promised outcomes.",
   "heading": "Services",
-  "intro": "[DRAFT] Care for lung, allergy and sleep-related breathing problems, from your first visit to follow-up.",
+  "intro": "[DRAFT] Care for lung, allergy and sleep-related breathing problems.",
   "pendingNote": "Awaiting confirmation from the clinic",
   "items": [
     {
       "id": "consultations",
       "name": "Consultations",
       "text": [
-        "[DRAFT] See the doctor in person about a cough, breathlessness, wheeze (a whistling sound as you breathe), chest symptoms or allergy."
+        "[DRAFT] See the doctor about a cough, breathlessness, wheeze, chest symptoms or allergy."
       ]
     },
     {
       "id": "follow-up",
       "name": "Follow-up care",
       "text": [
-        "[DRAFT] Return visits to check how your treatment is working, and to change it if needed."
+        "[DRAFT] Return visits to check your treatment, and change it if needed."
       ]
     },
     {
       "id": "allergy",
       "name": "Allergy assessment",
       "text": [
-        "[DRAFT] The doctor goes through your symptoms and what seems to set them off at home, at work or in certain seasons."
+        "[DRAFT] A look at your symptoms and what sets them off."
       ],
       "test": "[DRAFT] [CONFIRM WITH CLINIC] Allergy tests, if the doctor advises them."
     },
@@ -30,29 +30,122 @@
       "id": "asthma-copd",
       "name": "Asthma and COPD management",
       "text": [
-        "[DRAFT] Ongoing care for asthma and COPD, a long-term lung disease that makes breathing harder over time.",
-        "[DRAFT] Each review checks how you use your inhaler, what sets off your symptoms and how you are doing."
+        "[DRAFT] Regular reviews of your symptoms, triggers and inhaler technique."
       ],
-      "test": "[DRAFT] [CONFIRM WITH CLINIC] A breathing test called spirometry, where you blow into a tube to measure how your lungs work, if the doctor advises it."
+      "test": "[DRAFT] [CONFIRM WITH CLINIC] Spirometry, a breathing test, if the doctor advises it."
     },
     {
       "id": "sleep",
       "name": "Sleep-related breathing review",
       "text": [
-        "[DRAFT] A check of your snoring, daytime sleepiness and any pauses in your breathing that others have noticed at night."
+        "[DRAFT] A check of snoring, daytime sleepiness and pauses in breathing at night."
       ],
-      "test": "[DRAFT] [CONFIRM WITH CLINIC] A sleep study, which records your breathing overnight, and advice on breathing devices, if the doctor advises them."
+      "test": "[DRAFT] [CONFIRM WITH CLINIC] An overnight sleep study, if the doctor advises it."
     },
     {
       "id": "tb",
       "name": "TB follow-up",
       "text": [
-        "[DRAFT] Check-ups during and after treatment for tuberculosis (TB), an infection that usually affects the lungs.",
-        "[DRAFT] The doctor also checks for side effects of the medicines."
+        "[DRAFT] Check-ups during and after TB treatment, including side effects of the medicines."
       ],
-      "test": "[DRAFT] [CONFIRM WITH CLINIC] A chest X-ray or a sputum test, which checks the mucus you cough up, if the doctor advises it."
+      "test": "[DRAFT] [CONFIRM WITH CLINIC] A chest X-ray or sputum test, if the doctor advises it."
+    },
+    {
+      "id": "vaccines",
+      "name": "Vaccines against chest infections",
+      "text": [
+        "[DRAFT] [CONFIRM] A yearly flu vaccine is recommended for adults, and a pneumococcal vaccine from age 50 or with certain medical conditions.",
+        "[DRAFT] [CONFIRM] Ask the doctor for a vaccine schedule."
+      ],
+      "image": {
+        "file": "vaccines.webp",
+        "alt": "[DRAFT] Infographic on flu and pneumococcal vaccines for adults.",
+        "hold": "Image held: its text promises results (“Reduces the risk of severe illness, hospitalization, and complications”, “Helps prevent pneumococcal pneumonia”) and says “Protect Your Lungs – Get Vaccinated!”. Supply a version without these lines."
+      }
     }
   ],
+  "tests": {
+    "_comment": "Tests and procedures, listed below Conditions on /services. Every item stays off the live site while any of its sentences is marked [CONFIRM WITH CLINIC]; review mode shows it outlined. Procedures say \"arranged or referred\", never \"done here\", until the clinic says otherwise. \"image\" works as in conditions.json.",
+    "heading": "[DRAFT] Tests and procedures",
+    "intro": "[DRAFT] The doctor may advise one of these.",
+    "items": [
+      {
+        "id": "spirometry",
+        "name": "Spirometry",
+        "text": [
+          "[DRAFT] [CONFIRM WITH CLINIC] Blow into a tube to measure how well your lungs work."
+        ],
+        "image": {
+          "file": "spirometry-feno.webp",
+          "alt": "[DRAFT] Infographic on spirometry and the FeNO breath test.",
+          "hold": "Image held: its text says “painless”. Supply a version without it."
+        }
+      },
+      {
+        "id": "feno",
+        "name": "FeNO test",
+        "text": [
+          "[DRAFT] [CONFIRM WITH CLINIC] A breath test that measures airway inflammation."
+        ]
+      },
+      {
+        "id": "ct",
+        "name": "CT or HRCT chest scan",
+        "text": [
+          "[DRAFT] [CONFIRM WITH CLINIC] A detailed scan of the lungs and chest."
+        ]
+      },
+      {
+        "id": "bronchoscopy",
+        "name": "Bronchoscopy",
+        "text": [
+          "[DRAFT] [CONFIRM WITH CLINIC] A thin camera tube to look inside the airways.",
+          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+        ],
+        "image": {
+          "file": "bronchoscopy.webp",
+          "alt": "[DRAFT] Infographic on bronchoscopy: a thin camera tube passed into the airways, and what it is used for."
+        }
+      },
+      {
+        "id": "thoracoscopy",
+        "name": "Medical thoracoscopy",
+        "text": [
+          "[DRAFT] [CONFIRM WITH CLINIC] A small camera to look at the lining of the lung.",
+          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+        ],
+        "image": {
+          "file": "thoracoscopy.webp",
+          "alt": "[DRAFT] Infographic on medical thoracoscopy: a small camera looking at the lining around the lung, and what it helps diagnose."
+        }
+      },
+      {
+        "id": "thoracentesis",
+        "name": "Thoracentesis",
+        "text": [
+          "[DRAFT] [CONFIRM WITH CLINIC] A needle to remove fluid from around the lung.",
+          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+        ],
+        "image": {
+          "file": "thoracentesis.webp",
+          "alt": "[DRAFT] Infographic on thoracentesis: a needle draining fluid from around the lung.",
+          "hold": "Image held: its text promises results (“Relieves breathlessness”, “improves accuracy and reduces complications”). Supply a version without these lines."
+        }
+      },
+      {
+        "id": "chest-tube",
+        "name": "Chest tube insertion",
+        "text": [
+          "[DRAFT] [CONFIRM WITH CLINIC] A tube to drain air, fluid or pus from the chest.",
+          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+        ],
+        "image": {
+          "file": "chest-tube.webp",
+          "alt": "[DRAFT] Infographic on chest tube insertion: a tube draining the chest into a collection bottle, and when it is used."
+        }
+      }
+    ]
+  },
   "book": {
     "heading": "Ready to book?",
     "body": "[DRAFT] Send a few details, and the clinic will call or message you to fix a time.",

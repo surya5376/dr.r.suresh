@@ -1,6 +1,71 @@
 {
-  "_comment": "Placeholder only. Terms of use must come from the clinic or its adviser.",
+  "_comment": "Terms of use for /terms. {phone} comes from site.json. While any [PLACEHOLDER] remains, the live site shows \"pending\" instead of the terms; review mode shows the draft. A lawyer should review them before launch.",
   "title": "Terms of use",
-  "body": "This page is being prepared. Before the website goes live, it will set out the terms for using this website.",
+  "pending": "This page is being prepared. Before the website goes live, it will set out the terms for using this website.",
+  "reviewNote": "Review mode only. Not published yet: the live site shows the “being prepared” message until every bracketed detail outlined below is filled in.",
+  "intro": "[DRAFT] By using this website, you agree to these terms.",
+  "sections": [
+    {
+      "heading": "[DRAFT] Using this website",
+      "paragraphs": [
+        "[DRAFT] This website gives information about Shri Shri Pulmocare & Allergy Clinic and its services. Please use it lawfully, and do not try to disrupt or damage it."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Not medical advice",
+      "paragraphs": [
+        "[DRAFT] Everything on this website is general information. It does not replace a consultation with a doctor. Using the website, or sending the booking form, does not create a doctor–patient relationship."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Emergencies",
+      "paragraphs": [
+        "[DRAFT] In a breathing emergency, call 112 or 108 (ambulance), or go to the nearest hospital. Do not use the booking form, WhatsApp or email for an emergency."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Booking requests",
+      "paragraphs": [
+        "[DRAFT] Sending the booking form is a request, not an appointment. Your appointment is confirmed only when the clinic contacts you with a time."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Accuracy",
+      "paragraphs": [
+        "[DRAFT] We keep the information here up to date, but fees, hours and services can change. Please call the clinic on {phone} to confirm before you visit."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Our content",
+      "paragraphs": [
+        "[DRAFT] The text, images and logos on this website belong to the clinic or are used with permission. Do not copy them for commercial use."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Links to other websites",
+      "paragraphs": [
+        "[DRAFT] This website links to services run by others, including Google Maps, WhatsApp, YouTube and Instagram. We are not responsible for their content or how they handle your data."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Liability",
+      "paragraphs": [
+        "[DRAFT] To the extent the law allows, the clinic is not liable for any loss arising from using this website or from relying on its general information."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Governing law",
+      "paragraphs": [
+        "[DRAFT] These terms are governed by the laws of India. The courts at Warangal, Telangana have jurisdiction over any dispute."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Changes to these terms",
+      "paragraphs": [
+        "[DRAFT] We may update these terms. The date below shows the latest version."
+      ]
+    }
+  ],
+  "updated": "[DRAFT] Last updated: [DATE_OF_PUBLICATION]",
   "back": "Back to the home page"
 }

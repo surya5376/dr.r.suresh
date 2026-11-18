@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { seo, shareDefaults, site, text } from "@/lib/content";
+import { shareDefaults, site, text } from "@/lib/content";
 
-// A page's own openGraph and twitter blocks replace the ones inherited from the root, share image
-// included, so every page names the clinic card (src/app/opengraph-image.tsx) itself.
-const shareCard = { width: 1200, height: 630, alt: seo.shareImage.alt };
+// A page's own openGraph and twitter blocks replace the ones inherited from the root, so every page
+// carries the full set: site name, card type and the share image (public/share.jpg) from shareDefaults.
 
-/** Title, description, canonical address and sharing text for a page. The canonical comes out absolute via metadataBase. */
+/**
+ * Title, description, canonical address and sharing text for a page. og:title matches the page's
+ * <title> ("Page · clinic name"); og:url is the canonical. Both come out absolute via metadataBase.
+ */
 export function pageMetadata({ path, title, description }: { path: string; title: string; description: string | readonly string[] }): Metadata {
   const summary = text(description);
   const shareTitle = `${title} · ${site.clinicName}`;
@@ -13,7 +15,7 @@ export function pageMetadata({ path, title, description }: { path: string; title
     title,
     description: summary,
     alternates: { canonical: path },
-    openGraph: { ...shareDefaults.openGraph, title: shareTitle, description: summary, url: path, images: [{ url: "/opengraph-image", ...shareCard }] },
-    twitter: { ...shareDefaults.twitter, title: shareTitle, description: summary, images: [{ url: "/twitter-image", ...shareCard }] },
+    openGraph: { ...shareDefaults.openGraph, title: shareTitle, description: summary, url: path },
+    twitter: { ...shareDefaults.twitter, title: shareTitle, description: summary },
   };
 }

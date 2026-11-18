@@ -24,7 +24,7 @@
         "[DRAFT] [CONFIRM] A cough that lasts more than three weeks is worth checking, especially if you also have breathlessness, weight loss, fever or blood in your sputum (the mucus you cough up).",
         "[DRAFT] [CONFIRM] It helps to note when the cough started and what makes it better or worse."
       ],
-      "reasons": ["cough", "tb"]
+      "reasons": ["cough", "tb", "bronchiectasis", "pneumonia", "ild", "pleural-effusion", "lung-cancer"]
     },
     {
       "question": "[DRAFT] [CONFIRM] Is sleep apnoea treatable?",

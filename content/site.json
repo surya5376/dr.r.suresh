@@ -15,7 +15,7 @@
     "_yearsNote": "Shown as '13+ years in practice' on the home page, as a plain fact. Stays off the live site until the [CONFIRM] marker is removed.",
     "yearsInPractice": "13+",
     "_photoNote": "A path inside /public, e.g. /dr-suresh.jpg. JPEG or PNG. Used only while DOCTOR_PHOTO_ENABLED is true.",
-    "photo": "/dr-suresh.jpg"
+    "photo": "/dr-suresh-portrait.jpg"
   },
   "contact": {
     "_contactNote": "One number for calls and WhatsApp, stored once, with the +91 country code. The tel: and wa.me links are built from it.",

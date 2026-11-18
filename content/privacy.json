@@ -1,6 +1,94 @@
 {
-  "_comment": "Placeholder only. The privacy notice itself must come from the clinic: what is collected, why, who receives it (including the form service), how long it is kept, and how to ask for it to be deleted. India's Digital Personal Data Protection Act, 2023 applies.",
+  "_comment": "Privacy notice for /privacy. Written from what the code does (checked November 2026): the booking form sends its fields to the service in booking.json -> endpoint; the Google map on the home page loads by itself when scrolled to; WhatsApp, YouTube, Instagram and directions are plain links; the site sets no cookies, has no analytics and stores nothing in the browser. If any of that changes, update this notice. {address} and {phone} come from site.json. While any [PLACEHOLDER] remains, the live site shows \"pending\" instead of the notice; review mode shows the draft. A lawyer should review it before launch.",
   "title": "Privacy notice",
-  "body": "This page is being prepared. Before the website goes live, it will explain how the clinic uses the details you share.",
+  "pending": "This page is being prepared. Before the website goes live, it will explain how the clinic uses the details you share.",
+  "reviewNote": "Review mode only. Not published yet: the live site shows the “being prepared” message until every bracketed detail outlined below is filled in.",
+  "intro": "[DRAFT] This notice explains what this website collects, why, and the choices you have.",
+  "sections": [
+    {
+      "heading": "[DRAFT] Who we are",
+      "paragraphs": [
+        "[DRAFT] This website belongs to Shri Shri Pulmocare & Allergy Clinic, the clinic of {doctor}, at {address}. Phone: {phone}.",
+        "[DRAFT] For any question or complaint about your personal data, contact our grievance officer, [GRIEVANCE_OFFICER_NAME], at [GRIEVANCE_EMAIL]."
+      ]
+    },
+    {
+      "heading": "[DRAFT] What we collect",
+      "paragraphs": [
+        "[DRAFT] Only what you choose to give us:"
+      ],
+      "list": [
+        "[DRAFT] Through the booking form: your name and phone number, and, if you add them, your age, reason for visit, preferred day and a message.",
+        "[DRAFT] Through WhatsApp or a phone call: what you tell us or send us."
+      ]
+    },
+    {
+      "heading": "[DRAFT] What we do not collect",
+      "paragraphs": [
+        "[DRAFT] The website does not ask for medical records. It does not save what you type into the form on your device."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Why we use it",
+      "paragraphs": [
+        "[DRAFT] To contact you, arrange your appointment and answer your questions. We do not sell your data, share it for advertising or use it for marketing."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Your consent",
+      "paragraphs": [
+        "[DRAFT] Before you send the booking form, you tick a box to agree to be contacted about your appointment. You can withdraw this consent by calling the clinic or writing to the grievance officer. Withdrawing does not affect care you have already received."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Other services",
+      "paragraphs": [
+        "[DRAFT] Some parts of this website use services run by others, whose own privacy policies apply."
+      ],
+      "list": [
+        "[DRAFT] Booking form: when you send it, your details go to [FORM_SERVICE], which delivers them to the clinic.",
+        "[DRAFT] WhatsApp: the WhatsApp buttons open WhatsApp with a message ready for you to send.",
+        "[DRAFT] Google Maps: the map on the home page loads from Google when you scroll to it. The directions links open Google Maps.",
+        "[DRAFT] YouTube and Instagram: nothing is sent unless you click their links."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Cookies and analytics",
+      "paragraphs": [
+        "[DRAFT] This website sets no cookies of its own and uses no analytics or tracking tools. When the Google map loads, Google receives your IP address and the page address, and may set its own cookies."
+      ]
+    },
+    {
+      "heading": "[DRAFT] How long we keep it",
+      "paragraphs": [
+        "[DRAFT] We keep booking requests and messages for [RETENTION_PERIOD] after your last contact with us, unless the law requires us to keep them longer. Medical records from your care are kept as the clinic’s legal duties require."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Security",
+      "paragraphs": [
+        "[DRAFT] This website uses HTTPS, so the details you send through it are encrypted on the way. No method of sending or storing data is completely secure."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Children",
+      "paragraphs": [
+        "[DRAFT] The booking form is meant for adults. To book for a child, a parent or guardian should fill it in."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Your rights",
+      "paragraphs": [
+        "[DRAFT] Under India’s Digital Personal Data Protection Act, 2023, you can ask what personal data we hold about you, and ask us to correct or delete it. To do this, or to make a complaint, contact the grievance officer, [GRIEVANCE_OFFICER_NAME], at [GRIEVANCE_EMAIL]. If you are not satisfied with the reply, you can complain to the Data Protection Board of India."
+      ]
+    },
+    {
+      "heading": "[DRAFT] Changes to this notice",
+      "paragraphs": [
+        "[DRAFT] We may update this notice. The date below shows the latest version."
+      ]
+    }
+  ],
+  "updated": "[DRAFT] Last updated: [DATE_OF_PUBLICATION]",
   "back": "Back to the home page"
 }

@@ -3,11 +3,12 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { Container, Grid } from "@/components/Container";
 import { Section } from "@/components/Section";
-import { fill, styleguide as c, text } from "@/lib/content";
+import { fill, seo, styleguide as c, text } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { colours, contrast, grade, type ColourToken } from "@/lib/tokens";
 
 export const metadata: Metadata = {
-  title: c.meta.title,
+  ...pageMetadata({ path: "/styleguide", title: c.meta.title, description: seo.styleguide.description }),
   robots: { index: false, follow: false },
 };
 

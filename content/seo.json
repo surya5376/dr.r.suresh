@@ -29,16 +29,20 @@
     "description": "[DRAFT] Request an appointment with {doctor} at Shri Shri Pulmocare & Allergy Clinic, Hanamkonda, using the form, WhatsApp or a phone call to the clinic."
   },
   "privacy": {
-    "description": "How Shri Shri Pulmocare & Allergy Clinic uses the details you share through this website. This notice is being prepared and will be published before launch."
+    "description": "[DRAFT] How Shri Shri Pulmocare & Allergy Clinic, Hanamkonda, collects, uses and protects the details you share through this website, and the choices you have."
   },
   "terms": {
-    "description": "The terms for using the website of Shri Shri Pulmocare & Allergy Clinic, Hanamkonda. These terms are being prepared and will be published before launch."
+    "description": "[DRAFT] The terms for using the website of Shri Shri Pulmocare & Allergy Clinic in Hanamkonda: general information only, booking requests, emergencies and links."
+  },
+  "styleguide": {
+    "description": "The style guide for the Shri Shri Pulmocare & Allergy Clinic website: colours, type, spacing, buttons and components, for the people who build and edit it."
   },
   "shareImage": {
-    "alt": "Shri Shri Pulmocare & Allergy Clinic: {doctor}, MD (Pulmonary Medicine), Hanamkonda, Warangal",
-    "eyebrow": "Pulmonology · Allergy · Sleep",
-    "doctor": "{doctor}, MD (Pulmonary Medicine)",
-    "place": "Hanamkonda, Warangal"
+    "_note": "The share image for WhatsApp, Facebook and X on every page: public/share.jpg, 1200x630, made by `npm run share-image` from these lines and the logo. No doctor photo (NMC guidelines). Re-run the script after changing a line.",
+    "file": "/share.jpg",
+    "alt": "Shri Shri Pulmocare & Allergy Clinic: {doctor} · Pulmonologist, Hanamkonda",
+    "name": "Shri Shri Pulmocare & Allergy Clinic",
+    "line": "{doctor} · Pulmonologist, Hanamkonda"
   },
   "jobTitle": "Pulmonologist"
 }

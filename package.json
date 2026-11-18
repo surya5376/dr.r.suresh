@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "drafts": "node scripts/drafts.mjs",
     "drafts:check": "node scripts/drafts.mjs --check",
+    "share-image": "node scripts/share-image.mjs",
     "prebuild": "node scripts/clean-build.mjs"
   },
   "dependencies": {
