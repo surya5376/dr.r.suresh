@@ -1,11 +1,8 @@
-import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { GalleryGrid } from "@/components/GalleryGrid";
-import { ArrowRightIcon, WhatsAppIcon } from "@/components/icons";
+import { WhatsAppIcon } from "@/components/icons";
 import { Section } from "@/components/Section";
 import { confirm, fill, home, site, text, whatsappHref } from "@/lib/content";
-import { galleryPhotos } from "@/lib/gallery";
 import { reviewMode, reviewOutline, shows } from "@/lib/review";
 
 /** A plain statement of fact, not an achievement. Only shown once the clinic confirms the figure. */
@@ -67,33 +64,6 @@ export function AboutTeaser() {
   );
 }
 
-// The section waits for at least this many photos; the home page shows no more than the most.
-const PHOTOS_MIN = 3;
-const PHOTOS_MAX = 6;
-
-export function ClinicPhotos() {
-  const photos = galleryPhotos();
-  if (photos.length < PHOTOS_MIN) return null;
-  const { heading, link, href } = home.clinicPhotos;
-
-  return (
-    <Section divider aria-labelledby="clinic-photos-title">
-      <Container>
-        <h2 id="clinic-photos-title" className="text-h2 font-medium">
-          {heading}
-        </h2>
-        <GalleryGrid items={photos.slice(0, PHOTOS_MAX)} className="mt-6" />
-        <Link
-          href={href}
-          className="mt-4 inline-flex min-h-6 items-center gap-1 font-medium text-teal underline decoration-1 underline-offset-4 hover:decoration-2"
-        >
-          {link}
-          <ArrowRightIcon className="size-2" />
-        </Link>
-      </Container>
-    </Section>
-  );
-}
 
 /** Full-width teal band at the end of the home page, with the message already typed. */
 export function WhatsAppBand() {

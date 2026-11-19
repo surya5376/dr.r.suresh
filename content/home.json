@@ -32,12 +32,6 @@
     "button": "Read about {doctor}",
     "href": "/about"
   },
-  "clinicPhotos": {
-    "_note": "Shows only when at least 3 gallery slots in content/gallery.json have a photo in public/gallery. Up to 6 are shown here.",
-    "heading": "A look inside our clinic",
-    "link": "See the gallery",
-    "href": "/gallery"
-  },
   "whatsappBand": {
     "heading": "Connect with us on WhatsApp",
     "body": "[DRAFT] Send us a message to ask a question or to book a time to visit.",

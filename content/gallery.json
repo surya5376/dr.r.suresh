@@ -1,5 +1,5 @@
 {
-  "_comment": "Clinic photos for /gallery and the home page. Each slot below is a place on /gallery: save a photo in public/gallery with the slot's file name (for example public/gallery/entrance.jpg; .jpg, .jpeg, .png or .webp) and it fills that place. Until then the place shows the 'placeholder' text. Add, remove or reorder slots freely. Rooms and equipment only: no patients or anyone identifiable, and no before-and-after images. The home page section appears once at least 3 slots have a photo.",
+  "_comment": "Clinic photos for /gallery. Each slot below is a place on /gallery: save a photo in public/gallery with the slot's file name (for example public/gallery/entrance.jpg; .jpg, .jpeg, .png or .webp) and it fills that place. Until then the place shows the 'placeholder' text. Add, remove or reorder slots freely. Rooms and equipment only: no patients or anyone identifiable, and no before-and-after images.",
   "heading": "Gallery",
   "intro": "[DRAFT] Photos of the clinic, so you know what to expect when you arrive.",
   "placeholder": "Photo coming soon",

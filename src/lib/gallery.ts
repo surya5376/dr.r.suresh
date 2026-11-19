@@ -19,8 +19,3 @@ export function gallerySlots(): GallerySlot[] {
     return { file, src: ext ? `/gallery/${file}${ext}` : null, alt, caption };
   });
 }
-
-/** Only the slots that have a photo. */
-export function galleryPhotos(): (GallerySlot & { src: string })[] {
-  return gallerySlots().filter((slot): slot is GallerySlot & { src: string } => slot.src !== null);
-}

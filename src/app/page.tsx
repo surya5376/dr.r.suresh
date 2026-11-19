@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
-import { AboutTeaser, ClinicPhotos, MissionVision, WhatsAppBand, YearsBand } from "@/components/HomeSections";
+import { AboutTeaser, MissionVision, WhatsAppBand, YearsBand } from "@/components/HomeSections";
 import { JsonLd } from "@/components/JsonLd";
 import { Visit } from "@/components/Visit";
 import { seo, shareDefaults, text } from "@/lib/content";
@@ -26,7 +26,6 @@ export default function Home() {
       <MissionVision />
       <AboutTeaser />
       <Visit />
-      <ClinicPhotos />
       <WhatsAppBand />
     </main>
   );
