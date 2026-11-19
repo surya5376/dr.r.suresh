@@ -4,11 +4,11 @@
   "intro": "[DRAFT] Photos of the clinic, so you know what to expect when you arrive.",
   "placeholder": "Photo coming soon",
   "photos": [
-    { "file": "entrance", "alt": "The front entrance of the clinic", "caption": "Clinic entrance" },
-    { "file": "reception", "alt": "The reception desk", "caption": "Reception" },
-    { "file": "waiting-area", "alt": "Chairs in the waiting area", "caption": "Waiting area" },
-    { "file": "consultation-room", "alt": "The doctor's consultation room", "caption": "Consultation room" },
-    { "file": "examination-area", "alt": "The examination bed and equipment", "caption": "Examination area" },
+    { "file": "entrance", "alt": "The clinic's front entrance, with the Dr. R. Suresh, Chest Physician sign above the door", "caption": "Clinic entrance" },
+    { "file": "reception", "alt": "The clinic pharmacy counter", "caption": "Pharmacy" },
+    { "file": "waiting-area", "alt": "The waiting area, with benches along the wall and the pharmacy counter", "caption": "Waiting area" },
+    { "file": "consultation-room", "alt": "The pharmacy counter, seen up close", "caption": "Pharmacy counter" },
+    { "file": "examination-area", "alt": "Benches in the waiting area beside the pharmacy", "caption": "Waiting area and pharmacy" },
     { "file": "outside", "alt": "The clinic building from the street", "caption": "Outside the clinic" }
   ]
 }

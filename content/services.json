@@ -54,13 +54,12 @@
       "id": "vaccines",
       "name": "Vaccines against chest infections",
       "text": [
-        "[DRAFT] [CONFIRM] A yearly flu vaccine is recommended for adults, and a pneumococcal vaccine from age 50 or with certain medical conditions.",
-        "[DRAFT] [CONFIRM] Ask the doctor for a vaccine schedule."
+        "[DRAFT] A flu vaccine every year for all adults, and a pneumococcal vaccine from age 50 or with certain medical conditions.",
+        "[DRAFT] Ask the doctor for a vaccination schedule that suits you."
       ],
       "image": {
         "file": "vaccines.webp",
-        "alt": "[DRAFT] Infographic on flu and pneumococcal vaccines for adults.",
-        "hold": "Image held: its text promises results (“Reduces the risk of severe illness, hospitalization, and complications”, “Helps prevent pneumococcal pneumonia”) and says “Protect Your Lungs – Get Vaccinated!”. Supply a version without these lines."
+        "alt": "[DRAFT] Infographic on flu and pneumococcal vaccines for adults."
       }
     }
   ],
@@ -73,20 +72,26 @@
         "id": "spirometry",
         "name": "Spirometry",
         "text": [
-          "[DRAFT] [CONFIRM WITH CLINIC] Blow into a tube to measure how well your lungs work."
+          "[DRAFT] A simple, non-invasive lung function test that measures how much air you can breathe out and how quickly.",
+          "[DRAFT] It helps diagnose and monitor asthma, COPD and other breathing disorders."
         ],
         "image": {
           "file": "spirometry-feno.webp",
-          "alt": "[DRAFT] Infographic on spirometry and the FeNO breath test.",
-          "hold": "Image held: its text says “painless”. Supply a version without it."
+          "alt": "[DRAFT] Infographic on spirometry and the FeNO breath test."
         }
       },
       {
         "id": "feno",
-        "name": "FeNO test",
+        "name": "FeNO test (fractional exhaled nitric oxide)",
         "text": [
-          "[DRAFT] [CONFIRM WITH CLINIC] A breath test that measures airway inflammation."
-        ]
+          "[DRAFT] A quick, painless breath test that measures airway inflammation.",
+          "[DRAFT] It helps identify eosinophilic airway inflammation, supports asthma diagnosis and guides inhaled steroid treatment.",
+          "[DRAFT] Breathe better, live better. Get your lung health checked!"
+        ],
+        "image": {
+          "file": "feno.webp",
+          "alt": "[DRAFT] Infographic on the FeNO test: why it is done, how the breath test works, and what low, intermediate and high results mean."
+        }
       },
       {
         "id": "ct",
@@ -99,8 +104,9 @@
         "id": "bronchoscopy",
         "name": "Bronchoscopy",
         "text": [
-          "[DRAFT] [CONFIRM WITH CLINIC] A thin camera tube to look inside the airways.",
-          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+          "[DRAFT] Bronchoscopy is a minimally invasive procedure used to examine the airways and lungs using a thin, flexible tube with a camera.",
+          "[DRAFT] It helps diagnose lung infections, tumors, airway blockages, and unexplained bleeding.",
+          "[DRAFT] It also allows collection of lung samples (BAL and biopsy) and removal of certain airway obstructions."
         ],
         "image": {
           "file": "bronchoscopy.webp",
@@ -111,8 +117,9 @@
         "id": "thoracoscopy",
         "name": "Medical thoracoscopy",
         "text": [
-          "[DRAFT] [CONFIRM WITH CLINIC] A small camera to look at the lining of the lung.",
-          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+          "[DRAFT] Medical thoracoscopy is a minimally invasive procedure used to examine the pleural cavity (space around the lungs) using a small camera.",
+          "[DRAFT] It helps diagnose unexplained pleural effusion, tuberculosis, pleural infections and cancer.",
+          "[DRAFT] The procedure allows pleural biopsy, fluid drainage and pleurodesis when required, enabling accurate diagnosis and effective treatment."
         ],
         "image": {
           "file": "thoracoscopy.webp",
@@ -121,23 +128,24 @@
       },
       {
         "id": "thoracentesis",
-        "name": "Thoracentesis",
+        "name": "Thoracentesis (pleural fluid aspiration)",
         "text": [
-          "[DRAFT] [CONFIRM WITH CLINIC] A needle to remove fluid from around the lung.",
-          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+          "[DRAFT] Thoracentesis is a minimally invasive procedure used to remove excess fluid from around the lungs (pleural space) using a needle or catheter.",
+          "[DRAFT] Benefits: it relieves breathlessness, helps diagnose the cause of pleural effusion, and provides fluid samples for laboratory testing.",
+          "[DRAFT] Ultrasound-guided thoracentesis improves accuracy and reduces complications."
         ],
         "image": {
           "file": "thoracentesis.webp",
-          "alt": "[DRAFT] Infographic on thoracentesis: a needle draining fluid from around the lung.",
-          "hold": "Image held: its text promises results (“Relieves breathlessness”, “improves accuracy and reduces complications”). Supply a version without these lines."
+          "alt": "[DRAFT] Infographic on thoracentesis: a needle draining fluid from around the lung."
         }
       },
       {
         "id": "chest-tube",
-        "name": "Chest tube insertion",
+        "name": "Tube thoracostomy (chest tube insertion)",
         "text": [
-          "[DRAFT] [CONFIRM WITH CLINIC] A tube to drain air, fluid or pus from the chest.",
-          "[DRAFT] [CONFIRM WITH CLINIC] Arranged or referred by the clinic."
+          "[DRAFT] Tube thoracostomy is a procedure in which a flexible tube is inserted into the chest to drain excess air, fluid, blood, or pus from the pleural space.",
+          "[DRAFT] It is commonly performed for pneumothorax, pleural effusion, hemothorax, and empyema.",
+          "[DRAFT] Benefits: helps re-expand the lung, improves breathing, and relieves respiratory distress."
         ],
         "image": {
           "file": "chest-tube.webp",

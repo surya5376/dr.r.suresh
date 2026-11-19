@@ -124,7 +124,7 @@ export function Visit() {
                           {sessions.length > 0 ? (
                             sessions.map((s) => (
                               <span key={s.opens} className="block">
-                                {formatTime(s.opens)} – {formatTime(s.closes)}
+                                {formatTime(s.opens)} to {formatTime(s.closes)}
                               </span>
                             ))
                           ) : (

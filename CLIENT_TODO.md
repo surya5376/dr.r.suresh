@@ -6,11 +6,11 @@ Things we need from Dr. Suresh or the clinic before launch. Tick each item when 
 
 - [x] **Website address**: https://drrsuresh.vercel.app (`content/site.json` → `url`; a `SITE_URL` setting on the host overrides it).
 - [ ] **Map coordinates of the entrance**, from Google Maps (right-click the pin), for search results (`address.latitude`, `address.longitude`).
-- [x] **Phone number**: +91 99630 60098 (`content/site.json` → `contact.phone`, stored once)
+- [x] **Phone number**: +91 77026 59492 (`content/site.json` → `contact.phone`, stored once)
 - [x] **WhatsApp number**: the same number; the link is built from `contact.phone`
 - [ ] **Clinic hours** for each day, including Sunday and any lunch break, plus a one-line summary for the footer (`hours.week`, `hours.summary`, then set `hours.confirmed` to `true`)
 - [ ] **Doctor's photograph.** See "Compliance decisions" below. Replaced with a real studio photograph, `/dr-suresh-portrait.jpg` (the earlier image looked AI-generated). Still to be confirmed against the guidelines before launch (`doctor.photo`)
-- [ ] **Address check.** "beside Hotel" looks incomplete. Which hotel? Please confirm every line as it should appear (`address.lines`)
+- [ ] **Address check.** Hotel name supplied: now "beside Hotel Shreya". Please confirm every line as it should appear (`address.lines`)
 - [ ] **Google Maps link** to the clinic's own listing, so "Get directions" lands on the right door (`address.mapsPlaceUrl`). Until then, directions search for the clinic name and address.
 - [ ] **Nearest landmark** patients would recognise (`address.landmark`)
 - [ ] **Parking**, only if there is something useful to say (`address.parking`). Left blank, nothing shows.

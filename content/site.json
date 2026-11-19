@@ -19,7 +19,7 @@
   },
   "contact": {
     "_contactNote": "One number for calls and WhatsApp, stored once, with the +91 country code. The tel: and wa.me links are built from it.",
-    "phone": "+91 99630 60098"
+    "phone": "+91 77026 59492"
   },
   "_navigationNote": "The header menu and the mobile sheet, in this order.",
   "navigation": [
@@ -73,11 +73,11 @@
     "verified": false,
     "lines": [
       "6-2-7/1/5&6, Ground Floor, Friends Plaza",
-      "beside Hotel, Kakaji Nagar Colony",
+      "beside Hotel Shreya, Kakaji Nagar Colony",
       "Hanamkonda, Warangal 506011",
       "Telangana"
     ],
-    "streetAddress": "6-2-7/1/5&6, Ground Floor, Friends Plaza, beside Hotel, Kakaji Nagar Colony",
+    "streetAddress": "6-2-7/1/5&6, Ground Floor, Friends Plaza, beside Hotel Shreya, Kakaji Nagar Colony",
     "locality": "Hanamkonda",
     "region": "Telangana",
     "postalCode": "506011",

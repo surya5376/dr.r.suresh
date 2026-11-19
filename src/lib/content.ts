@@ -148,7 +148,7 @@ export function directions(): { href: string; pending: boolean } {
   };
 }
 
-/** The clinic number as people read it, e.g. "+91 99630 60098". The links below are built from it. */
+/** The clinic number as people read it, e.g. "+91 77026 59492". The links below are built from it. */
 export const phoneDisplay = site.contact.phone;
 
 /** The number as digits with the country code, or null if none is set. */
