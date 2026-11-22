@@ -6,9 +6,9 @@
   "photos": [
     { "file": "entrance", "alt": "The clinic's front entrance, with the Dr. R. Suresh, Chest Physician sign above the door", "caption": "Clinic entrance" },
     { "file": "reception", "alt": "The clinic pharmacy counter", "caption": "Pharmacy" },
-    { "file": "waiting-area", "alt": "The waiting area, with benches along the wall and the pharmacy counter", "caption": "Waiting area" },
-    { "file": "consultation-room", "alt": "The pharmacy counter, seen up close", "caption": "Pharmacy counter" },
-    { "file": "examination-area", "alt": "Benches in the waiting area beside the pharmacy", "caption": "Waiting area and pharmacy" },
+    { "file": "waiting-area", "alt": "The waiting area, with benches along both walls and the pharmacy counter at the far end", "caption": "Waiting area" },
+    { "file": "consultation-room", "alt": "Dr. R. Suresh at the desk in the consultation room", "caption": "Consultation room" },
+    { "file": "examination-area", "alt": "The doctor listening to a patient's chest with a stethoscope", "caption": "Examination" },
     { "file": "outside", "alt": "The clinic building from the street", "caption": "Outside the clinic" }
   ]
 }
