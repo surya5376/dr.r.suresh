@@ -1,14 +1,11 @@
 {
-  "_comment": "Clinic photos for /gallery. Each slot below is a place on /gallery: save a photo in public/gallery with the slot's file name (for example public/gallery/entrance.jpg; .jpg, .jpeg, .png or .webp) and it fills that place. Until then the place shows the 'placeholder' text. Add, remove or reorder slots freely. Rooms and equipment only: no patients or anyone identifiable, and no before-and-after images.",
+  "_comment": "Clinic photos for /gallery. Each slot below is a place on /gallery: save a photo in public/gallery with the slot's file name (for example public/gallery/entrance.jpg; .jpg, .jpeg, .png or .webp) and it fills that place. Rooms, signs and the building only: no people at all, including the doctor, staff and patients. Until at least 3 slots have a photo, /gallery shows 'empty' instead of the grid (review mode still shows the grid). Add, remove or reorder slots freely.",
   "heading": "Gallery",
   "intro": "[DRAFT] Photos of the clinic, so you know what to expect when you arrive.",
   "placeholder": "Photo coming soon",
+  "empty": "Photos coming soon",
   "photos": [
     { "file": "entrance", "alt": "The clinic's front entrance, with the Dr. R. Suresh, Chest Physician sign above the door", "caption": "Clinic entrance" },
-    { "file": "reception", "alt": "The clinic pharmacy counter", "caption": "Pharmacy" },
-    { "file": "waiting-area", "alt": "The waiting area, with benches along both walls and the pharmacy counter at the far end", "caption": "Waiting area" },
-    { "file": "consultation-room", "alt": "Dr. R. Suresh at the desk in the consultation room", "caption": "Consultation room" },
-    { "file": "examination-area", "alt": "The doctor listening to a patient's chest with a stethoscope", "caption": "Examination" },
     { "file": "outside", "alt": "The clinic building from the street", "caption": "Outside the clinic" }
   ]
 }

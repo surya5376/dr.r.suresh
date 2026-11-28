@@ -2,6 +2,7 @@ import rawAbout from "@content/about.json";
 import rawBlog from "@content/blog.json";
 import rawBooking from "@content/booking.json";
 import rawConditions from "@content/conditions.json";
+import rawErrors from "@content/errors.json";
 import rawFooter from "@content/footer.json";
 import rawGallery from "@content/gallery.json";
 import rawHeader from "@content/header.json";
@@ -31,6 +32,7 @@ const about = withDoctor(rawAbout);
 const blog = withDoctor(rawBlog);
 const booking = withDoctor(rawBooking);
 const conditions = withDoctor(rawConditions);
+const errors = withDoctor(rawErrors);
 const footer = withDoctor(rawFooter);
 const gallery = withDoctor(rawGallery);
 const header = withDoctor(rawHeader);
@@ -52,6 +54,7 @@ export {
   blog,
   booking,
   conditions,
+  errors,
   footer,
   gallery,
   header,
@@ -72,6 +75,12 @@ export {
 export type HeaderContent = typeof header;
 export type BookingContent = typeof booking;
 export type NavItem = (typeof site.navigation)[number];
+
+/**
+ * Whether search engines may index the site (site.json → SITE_INDEXABLE). While false, every page
+ * is noindex, nofollow and there is no sitemap. Set true only once CLIENT_TODO.md's launch checklist is done.
+ */
+export const siteIndexable = site.SITE_INDEXABLE === true;
 
 /** The doctor's photo, or null while site.json → DOCTOR_PHOTO_ENABLED is off or no photo is set. */
 export function doctorPhoto(): string | null {

@@ -4,7 +4,7 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileActionBar, type BarAction } from "@/components/MobileActionBar";
-import { directions, footer, header, phoneHref, shareDefaults, site, siteUrl, text, whatsappHref } from "@/lib/content";
+import { directions, footer, header, phoneHref, shareDefaults, site, siteIndexable, siteUrl, text, whatsappHref } from "@/lib/content";
 import { reviewMode } from "@/lib/review";
 import "./globals.css";
 
@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   title: { default: site.clinicName, template: `%s · ${site.clinicName}` },
   description: text(site.description),
   ...shareDefaults,
+  // Before launch (site.json → SITE_INDEXABLE false) every page is kept out of search. A page that sets
+  // its own robots replaces this, so those pages also follow siteIndexable (see /blog).
+  ...(siteIndexable ? {} : { robots: { index: false, follow: false } }),
 };
 
 // "cover" lets the page use the full iPhone screen; safe-area insets in the CSS keep content clear of the notch and home bar.

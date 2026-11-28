@@ -17,6 +17,14 @@ npm run dev          # http://localhost:3000
 | `npm run drafts` | Lists every `[DRAFT]` sentence in `/content` into `CLIENT_TODO.md` |
 | `npm run drafts:check` | Fails while any draft remains. Run before launch |
 
+## Search engines before launch
+
+`content/site.json` → `SITE_INDEXABLE` decides whether search engines may index the site. While it is `false`,
+every page carries `<meta name="robots" content="noindex, nofollow">` and `/sitemap.xml` is a 404. `robots.txt`
+stays open, so crawlers can fetch the pages and read the noindex.
+
+**Set `SITE_INDEXABLE` to `true` only after the launch checklist in `CLIENT_TODO.md` is complete**, then rebuild.
+
 ## Review mode
 
 The live build hides everything that is only there for review. To see unconfirmed content outlined in
@@ -36,12 +44,13 @@ or put `NEXT_PUBLIC_REVIEW_MODE=true` in `.env.local`. It is read at build time,
 | `/` | Hero, years band, mission and vision, about teaser, map (`#map`), clinic photos, WhatsApp band (`#whatsapp`) |
 | `/services` | Services, conditions, first visit (`#visit-process`), questions (`#questions`), book button |
 | `/why-us` | Mission and vision in full, why patients come here |
-| `/gallery` | Clinic photos |
-| `/blog`, `/blog/[slug]` | Published posts |
+| `/gallery` | Clinic photos (no people); "Photos coming soon" until there are at least 3 |
+| `/blog`, `/blog/[slug]` | Published posts. Not launched: `/blog` is noindex and the blog is left out of the sitemap |
 | `/about` | Bio, qualifications, pull line, portrait |
 | `/book` | Booking form |
 | `/privacy`, `/terms` | Placeholders, kept out of search |
-| `/styleguide` | Internal design reference, kept out of search |
+| `/styleguide` | Internal design reference. `npm run dev` only (noindex); a 404 in production builds |
+| 404, errors | `src/app/not-found.tsx`, `error.tsx`, `global-error.tsx`; words in `content/errors.json` |
 
 ## Where things live
 

@@ -9,6 +9,9 @@ import { gallery } from "@/lib/content";
 
 const EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 
+/** Fewer photos than this and /gallery shows "Photos coming soon" instead of a sparse grid. */
+export const MIN_GALLERY_PHOTOS = 3;
+
 /** A gallery slot: src is the photo's web address, or null while the file has not been added. */
 export type GallerySlot = { file: string; src: string | null; alt: string; caption: string };
 

@@ -2,6 +2,8 @@
   "clinicName": "Shri Shri Pulmocare & Allergy Clinic",
   "_photoFlagNote": "Leave false until the doctor and a compliance adviser have confirmed the photo against the NMC ethical advertising guidelines (see CLIENT_TODO.md). While false, the hero and /about show the placeholder. The photo appears only on the hero and /about: never in Mission, Vision, Why us, the footer, the gallery, the share image or structured data.",
   "DOCTOR_PHOTO_ENABLED": true,
+  "_indexableNote": "Leave false until the launch checklist in CLIENT_TODO.md is complete. While false, every page carries noindex, nofollow and there is no sitemap; robots.txt stays open so search engines can read the noindex. Set true at launch, then rebuild.",
+  "SITE_INDEXABLE": false,
   "_urlNote": "The live address of the website, with no trailing slash, e.g. https://www.example.in. Used for the sitemap, canonical links, share images and structured data. A SITE_URL environment variable overrides it (handy for staging).",
   "url": "https://drrsuresh.vercel.app",
   "description": [

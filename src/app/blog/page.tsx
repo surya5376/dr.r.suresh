@@ -1,14 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { JsonLd } from "@/components/JsonLd";
 import { PageIntro } from "@/components/PageIntro";
 import { formatPostDate, readingMinutes, visiblePosts } from "@/lib/blog";
-import { blog, fill, seo, text } from "@/lib/content";
+import { blog, fill, seo, siteIndexable, text } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { reviewMode, pendingOutline } from "@/lib/review";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
-export const metadata = pageMetadata({ path: "/blog", ...seo.blog });
+// The blog is not launched: kept out of search and the sitemap. Links are followed once the site is
+// indexable, so published posts can still be found.
+export const metadata: Metadata = {
+  ...pageMetadata({ path: "/blog", ...seo.blog }),
+  robots: { index: false, follow: siteIndexable },
+};
 
 export default function BlogPage() {
   return (

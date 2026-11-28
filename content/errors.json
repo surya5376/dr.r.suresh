@@ -1,0 +1,19 @@
+{
+  "_comment": "Words for the 404 page (src/app/not-found.tsx) and the error pages (src/app/error.tsx, src/app/global-error.tsx). The call and WhatsApp numbers come from site.json.",
+  "notFound": {
+    "title": "Page not found",
+    "heading": "This page could not be found",
+    "body": "The address may be mistyped, or the page may have moved. You can go to the home page or see our services, or contact the clinic.",
+    "home": "Go to the home page",
+    "services": "See our services",
+    "call": "Call the clinic",
+    "whatsapp": "WhatsApp us",
+    "whatsappMessage": "Hello, I would like to contact the clinic."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "heading": "Something went wrong",
+    "body": "Sorry, this page could not be shown. Please go to the home page and try again.",
+    "home": "Go to the home page"
+  }
+}

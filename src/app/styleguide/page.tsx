@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { Container, Grid } from "@/components/Container";
@@ -7,10 +8,17 @@ import { fill, seo, styleguide as c, text } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { colours, contrast, grade, type ColourToken } from "@/lib/tokens";
 
-export const metadata: Metadata = {
-  ...pageMetadata({ path: "/styleguide", title: c.meta.title, description: seo.styleguide.description }),
-  robots: { index: false, follow: false },
-};
+// A tool for the people who build the site: available with `npm run dev`, a 404 in every production build.
+const available = process.env.NODE_ENV === "development";
+
+export function generateMetadata(): Metadata {
+  // Production: hand over to the 404 page here too, so its title ("Page not found") is used.
+  if (!available) notFound();
+  return {
+    ...pageMetadata({ path: "/styleguide", title: c.meta.title, description: seo.styleguide.description }),
+    robots: { index: false, follow: false },
+  };
+}
 
 type Swatch = {
   token: Exclude<ColourToken, "white">;
@@ -83,6 +91,8 @@ function Label({ children }: { children: ReactNode }) {
 }
 
 export default function StyleguidePage() {
+  if (!available) notFound();
+
   const specRatio = contrast("white", "clay");
   const deepRatio = contrast("white", "clay-deep");
 

@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/content";
+import { siteIndexable, siteUrl } from "@/lib/content";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // Everything is open except the internal style guide, which is for review only.
-    rules: { userAgent: "*", allow: "/", disallow: "/styleguide" },
-    sitemap: `${siteUrl()}/sitemap.xml`,
+    // Always open: before launch, crawlers must be able to fetch pages to see their noindex tag.
+    // The style guide is a 404 in production, so it needs no rule here.
+    rules: { userAgent: "*", allow: "/" },
+    // No sitemap until launch (site.json → SITE_INDEXABLE).
+    ...(siteIndexable ? { sitemap: `${siteUrl()}/sitemap.xml` } : {}),
   };
 }

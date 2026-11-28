@@ -2,6 +2,21 @@
 
 Things we need from Dr. Suresh or the clinic before launch. Tick each item when it is settled.
 
+## Launch checklist
+
+The site is hidden from search engines until launch (`content/site.json` → `SITE_INDEXABLE` is `false`). Set it to `true` only when every item below is ticked, then rebuild and deploy.
+
+- [ ] Final website address chosen and set (`content/site.json` → `url`).
+- [ ] Clinic hours supplied and `hours.confirmed` set to `true`.
+- [ ] Address confirmed and `address.verified` set to `true`.
+- [ ] Medical registration number supplied.
+- [ ] Doctor's training details (institution and year) confirmed.
+- [ ] Privacy notice and terms of use completed and reviewed.
+- [ ] Cough timing chosen (see "Facts to supply or confirm").
+- [ ] Doctor's photo confirmed against the NMC guidelines (see "Compliance decisions").
+- [ ] At least 3 clinic photos with no people in them (see "Clinic photos").
+- [ ] `npm run drafts:check` passes.
+
 ## Facts to supply or confirm
 
 - [x] **Website address**: https://drrsuresh.vercel.app (`content/site.json` → `url`; a `SITE_URL` setting on the host overrides it).
@@ -20,8 +35,9 @@ Things we need from Dr. Suresh or the clinic before launch. Tick each item when 
 - [ ] **Languages the doctor consults in.** No longer shown anywhere (the qualification strip under the hero was removed). Tell us if you would like them added elsewhere.
 - [ ] **Headline choice.** Five headline options are listed in `content/hero.json` → `_headlineAlternatives`.
 - [ ] **Tests and equipment on /services.** Confirm which tests the clinic offers. Each is marked `[CONFIRM WITH CLINIC]` in `content/services.json` and stays off the live site until the marker is removed.
-- [ ] **Clinic photos** for /gallery and the home page. /gallery has six places: entrance, reception, waiting area, consultation room, examination area and outside. Save each photo in `public/gallery` under its place's name (for example `entrance.jpg`) and it appears there; until then the place says "Photo coming soon". Names and captions are in `content/gallery.json`. Rooms and equipment only. The home page section needs at least 3 photos.
-- [ ] **Blog.** Not in the menu; /blog still works by its address and is in the sitemap. No article is published, so /blog says "Articles coming soon". `content/blog/sample-post.json` is a layout sample only: delete it or replace it before the first real article.
+- [ ] **Clinic photos** for /gallery. Photos showing any person (the doctor, staff or patients) were removed: reception, waiting area, consultation room and examination area. Two remain: entrance and outside. /gallery shows "Photos coming soon" until it has at least 3 photos. Please send photos of the rooms and equipment with nobody in them; we add a place for each in `content/gallery.json` and save the photo in `public/gallery` under that name.
+- [ ] **Blog.** Not in the menu, the footer or the sitemap, and kept out of search; /blog still works by its address. No article is published, so /blog says "Articles coming soon". `content/blog/sample-post.json` is a layout sample only: delete it or replace it before the first real article.
+- [ ] **Cough timing:** "more than three weeks" on /services and "two weeks or more" on the cough card. Doctor to choose one.
 - [ ] **Booking form service.** Choose where booking requests go (a form service or the clinic's own system) and who reads them, then set `content/booking.json` → `endpoint`. Until then the form validates but sends nothing; patients are asked to call or WhatsApp.
 - [ ] **Privacy notice and terms of use.** Drafts are in `content/privacy.json` and `content/terms.json`. Until every bracketed detail is filled, the live site keeps showing "This page is being prepared"; review mode shows the drafts.
 - [ ] Lawyer to review privacy notice and terms before launch.
@@ -42,7 +58,7 @@ Measured against the NMC ethical advertising guidelines (6 October 2026).
 
 ## Design decisions
 
-- [ ] **Button colour.** White text on the specified clay `#B8704F` is 3.8:1, below the 4.5:1 accessibility minimum. Approve the deepened clay `#9A5638` (5.6:1), or keep the original with larger, bold button text. See the "Buttons" block on `/styleguide`.
+- [ ] **Button colour.** White text on the specified clay `#B8704F` is 3.8:1, below the 4.5:1 accessibility minimum. Approve the deepened clay `#9A5638` (5.6:1), or keep the original with larger, bold button text. See the "Buttons" block on `/styleguide` (shown with `npm run dev` only).
 
 ## Sentences and facts awaiting approval
 

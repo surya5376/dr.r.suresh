@@ -11,18 +11,25 @@ import { faqJsonLd } from "@/lib/structured-data";
 // Until the clinic supplies its numbers, both contact links lead to the map section.
 const FALLBACK_HREF = "/#map";
 
+type Item = AccordionItem & {
+  /** Neither question nor answer is marked [CONFIRM]. Only these go into the FAQPage structured data. */
+  confirmed: boolean;
+};
+
 /** The questions to show. Ones awaiting the clinic show too; review mode outlines them. */
-function visibleItems(): AccordionItem[] {
+function visibleItems(): Item[] {
   return questions.items
     .map((item, i) => {
       const question = confirm(item.question);
       const answer = confirm(item.answer);
+      const unconfirmed = question.pending || answer.pending;
       return {
         id: `faq-${i + 1}`,
         question: question.text,
         answer: answer.text,
         reasons: item.reasons,
-        pending: reviewMode && (question.pending || answer.pending),
+        pending: reviewMode && unconfirmed,
+        confirmed: !unconfirmed,
       };
     })
     .filter((item) => item.question !== "" && item.answer !== "");
@@ -63,19 +70,23 @@ function ContactLine() {
 export function Questions() {
   const items = visibleItems();
 
-  // Nothing to show until the clinic confirms at least one answer.
+  // Nothing to show until at least one question has an answer.
   if (items.length === 0) return null;
+
+  // Search engines get only what the clinic has confirmed; the page shows everything.
+  const confirmedItems = items.filter((item) => item.confirmed);
+  const accordionItems: AccordionItem[] = items.map(({ id, question, answer, reasons, pending }) => ({ id, question, answer, reasons, pending }));
 
   return (
     <Section divider id="questions" aria-labelledby="questions-title">
-      <JsonLd data={faqJsonLd(items)} />
+      {confirmedItems.length > 0 && <JsonLd data={faqJsonLd(confirmedItems)} />}
       <Container>
         <h2 id="questions-title" className="text-h2 font-medium">
           {questions.heading}
         </h2>
         <ContactLine />
         <div className="mt-6">
-          <Accordion items={items} pendingNote={reviewMode ? questions.pendingNote : ""} />
+          <Accordion items={accordionItems} pendingNote={reviewMode ? questions.pendingNote : ""} />
         </div>
       </Container>
     </Section>
