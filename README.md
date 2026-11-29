@@ -16,6 +16,7 @@ npm run dev          # http://localhost:3000
 | `npm run lint` / `npm run typecheck` | Checks |
 | `npm run drafts` | Lists every `[DRAFT]` sentence in `/content` into `CLIENT_TODO.md` |
 | `npm run drafts:check` | Fails while any draft remains. Run before launch |
+| `npm run icons` | Remakes the 512px app icons in `public/icons` from `public/logo.png` (`scripts/app-icons.mjs`) |
 
 ## Search engines before launch
 
@@ -44,13 +45,16 @@ or put `NEXT_PUBLIC_REVIEW_MODE=true` in `.env.local`. It is read at build time,
 | `/` | Hero, years band, mission and vision, about teaser, map (`#map`), clinic photos, WhatsApp band (`#whatsapp`) |
 | `/services` | Services, conditions, first visit (`#visit-process`), questions (`#questions`), book button |
 | `/why-us` | Mission and vision in full, why patients come here |
-| `/gallery` | Clinic photos (no people); "Photos coming soon" until there are at least 3 |
+| `/gallery` | Clinic photos; "Photos coming soon" while there are fewer than 3 |
 | `/blog`, `/blog/[slug]` | Published posts. Not launched: `/blog` is noindex and the blog is left out of the sitemap |
 | `/about` | Bio, qualifications, pull line, portrait |
 | `/book` | Booking form |
 | `/privacy`, `/terms` | Placeholders, kept out of search |
 | `/styleguide` | Internal design reference. `npm run dev` only (noindex); a 404 in production builds |
 | 404, errors | `src/app/not-found.tsx`, `error.tsx`, `global-error.tsx`; words in `content/errors.json` |
+| `/robots.txt` | Open to all crawlers, with explicit groups for AI crawlers (`src/app/robots.ts`). Sitemap line once indexable |
+| `/llms.txt` | Plain-text summary for AI assistants, built from approved content only (`src/app/llms.txt/route.ts`) |
+| `/manifest.webmanifest` | Web app manifest and icons (`src/app/manifest.ts`) |
 
 ## Where things live
 

@@ -26,31 +26,18 @@ function openingHours(): JsonLd[] {
   }));
 }
 
+const physicianId = () => `${siteUrl()}/#physician`;
+const pulmonary = "https://schema.org/Pulmonary";
+
 /**
- * The practice as a Physician (a doctor's office in schema.org terms). The address, map position
- * and hours join it only once the clinic confirms them. Google needs an address for a local listing.
- * No image: the doctor's photo is kept out of all schema (NMC guidelines; see CLIENT_TODO.md).
+ * Where the clinic is and how to reach it, shared by the clinic and the doctor's practice. Each fact
+ * joins only once it is confirmed: the address once address.verified is true, the map position once
+ * the address is verified and coordinates are supplied, hours once hours.confirmed is true.
  */
-export function physicianJsonLd(): JsonLd {
-  const { address, doctor, hours } = site;
-
-  const url = siteUrl();
-  const sameAs = socialLinks().map((s) => s.url);
+function locationFacts(): JsonLd {
+  const { address, hours } = site;
+  const data: JsonLd = {};
   const hasGeo = address.verified && isSupplied(address.latitude) && isSupplied(address.longitude);
-
-  const data: JsonLd = {
-    "@type": "Physician",
-    "@id": clinicId(),
-    name: site.clinicName,
-    url: `${url}/`,
-    medicalSpecialty: "https://schema.org/Pulmonary",
-    employee: {
-      "@type": "Person",
-      name: doctor.displayName,
-      jobTitle: seo.jobTitle,
-      honorificSuffix: doctor.qualifications,
-    },
-  };
 
   if (address.verified) {
     data.address = {
@@ -69,8 +56,49 @@ export function physicianJsonLd(): JsonLd {
     const spec = openingHours();
     if (spec.length > 0) data.openingHoursSpecification = spec;
   }
+  return data;
+}
+
+/**
+ * The clinic as a MedicalClinic, with the doctor as its employee. Google needs an address for a local
+ * listing, so it appears in local results only once address.verified is true.
+ * No image: the doctor's photo is kept out of all schema (NMC guidelines; see CLIENT_TODO.md).
+ */
+export function clinicJsonLd(): JsonLd {
+  const sameAs = socialLinks().map((s) => s.url);
+  const data: JsonLd = {
+    "@type": "MedicalClinic",
+    "@id": clinicId(),
+    name: site.clinicName,
+    url: `${siteUrl()}/`,
+    medicalSpecialty: pulmonary,
+    ...locationFacts(),
+    employee: {
+      "@type": "Person",
+      name: site.doctor.displayName,
+      jobTitle: seo.jobTitle,
+      honorificSuffix: site.doctor.qualifications,
+      url: `${siteUrl()}/about`,
+    },
+  };
   if (sameAs.length > 0) data.sameAs = sameAs;
   return data;
+}
+
+/**
+ * The doctor's practice as a Physician (in schema.org, "an individual physician or a physician's office",
+ * an organisation rather than a person). Part of the clinic, at the same confirmed address.
+ */
+export function physicianJsonLd(): JsonLd {
+  return {
+    "@type": "Physician",
+    "@id": physicianId(),
+    name: site.doctor.displayName,
+    url: `${siteUrl()}/about`,
+    medicalSpecialty: pulmonary,
+    ...locationFacts(),
+    parentOrganization: { "@id": clinicId() },
+  };
 }
 
 /** The website itself. No SearchAction: the site has no search. */
@@ -86,11 +114,19 @@ export function websiteJsonLd(): JsonLd {
   };
 }
 
-/** The home page graph: the website and the practice. */
+/** The home page graph: the website, the clinic and the doctor's practice. */
 export function homeJsonLd(): JsonLd {
   return {
     "@context": "https://schema.org",
-    "@graph": [websiteJsonLd(), physicianJsonLd()],
+    "@graph": [websiteJsonLd(), clinicJsonLd(), physicianJsonLd()],
+  };
+}
+
+/** The /about graph: the doctor's practice and the clinic it belongs to. */
+export function aboutJsonLd(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [physicianJsonLd(), clinicJsonLd()],
   };
 }
 

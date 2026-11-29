@@ -14,7 +14,7 @@ The site is hidden from search engines until launch (`content/site.json` → `SI
 - [ ] Privacy notice and terms of use completed and reviewed.
 - [ ] Cough timing chosen (see "Facts to supply or confirm").
 - [ ] Doctor's photo confirmed against the NMC guidelines (see "Compliance decisions").
-- [ ] At least 3 clinic photos with no people in them (see "Clinic photos").
+- [ ] Gallery photos showing people approved, with consent (see "Clinic photos").
 - [ ] `npm run drafts:check` passes.
 
 ## Facts to supply or confirm
@@ -35,7 +35,7 @@ The site is hidden from search engines until launch (`content/site.json` → `SI
 - [ ] **Languages the doctor consults in.** No longer shown anywhere (the qualification strip under the hero was removed). Tell us if you would like them added elsewhere.
 - [ ] **Headline choice.** Five headline options are listed in `content/hero.json` → `_headlineAlternatives`.
 - [ ] **Tests and equipment on /services.** Confirm which tests the clinic offers. Each is marked `[CONFIRM WITH CLINIC]` in `content/services.json` and stays off the live site until the marker is removed.
-- [ ] **Clinic photos** for /gallery. Photos showing any person (the doctor, staff or patients) were removed: reception, waiting area, consultation room and examination area. Two remain: entrance and outside. /gallery shows "Photos coming soon" until it has at least 3 photos. Please send photos of the rooms and equipment with nobody in them; we add a place for each in `content/gallery.json` and save the photo in `public/gallery` under that name.
+- [ ] **Clinic photos** for /gallery. All six photos are shown: entrance, pharmacy, waiting area, consultation room, examination and outside. Four of them show people: the doctor (consultation room, examination), a patient (examination), staff and patients (pharmacy, waiting area). Before launch, the doctor and compliance adviser should approve these against the NMC guidelines, and everyone identifiable should have consented. Otherwise, replace them with photos of the rooms with nobody in them. /gallery shows "Photos coming soon" whenever it has fewer than 3 photos.
 - [ ] **Blog.** Not in the menu, the footer or the sitemap, and kept out of search; /blog still works by its address. No article is published, so /blog says "Articles coming soon". `content/blog/sample-post.json` is a layout sample only: delete it or replace it before the first real article.
 - [ ] **Cough timing:** "more than three weeks" on /services and "two weeks or more" on the cough card. Doctor to choose one.
 - [ ] **Booking form service.** Choose where booking requests go (a form service or the clinic's own system) and who reads them, then set `content/booking.json` → `endpoint`. Until then the form validates but sends nothing; patients are asked to call or WhatsApp.

@@ -11,6 +11,7 @@
     "drafts": "node scripts/drafts.mjs",
     "drafts:check": "node scripts/drafts.mjs --check",
     "share-image": "node scripts/share-image.mjs",
+    "icons": "node scripts/app-icons.mjs",
     "prebuild": "node scripts/clean-build.mjs"
   },
   "dependencies": {

@@ -5,6 +5,14 @@ import { shareDefaults, site, text } from "@/lib/content";
 // carries the full set: site name, card type and the share image (public/share.jpg) from shareDefaults.
 
 /**
+ * Canonical plus hreflang for a page. The site is in one language, Indian English, so en-IN and
+ * x-default both point at the page itself. Absolute via metadataBase.
+ */
+export function pageAlternates(path: string): NonNullable<Metadata["alternates"]> {
+  return { canonical: path, languages: { "en-IN": path, "x-default": path } };
+}
+
+/**
  * Title, description, canonical address and sharing text for a page. og:title matches the page's
  * <title> ("Page · clinic name"); og:url is the canonical. Both come out absolute via metadataBase.
  */
@@ -14,7 +22,7 @@ export function pageMetadata({ path, title, description }: { path: string; title
   return {
     title,
     description: summary,
-    alternates: { canonical: path },
+    alternates: pageAlternates(path),
     openGraph: { ...shareDefaults.openGraph, title: shareTitle, description: summary, url: path },
     twitter: { ...shareDefaults.twitter, title: shareTitle, description: summary },
   };
